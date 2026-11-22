@@ -1,0 +1,53 @@
+# A stub pack for a domestic kitchen renovation in England, to prove the core
+# needs no change for physical work. Fill it out on a real
+# renovation before relying on it.
+name: renovation
+version: 0.3.0
+summary: Fitted items and service connections in a domestic kitchen, checked on site and documented in the handover pack.
+
+product_types:
+  - {id: fitted-item, profile: profiles/fitted-item.yaml}
+  - {id: service-connection, profile: profiles/service-connection.yaml}
+
+# on-site: the thing itself, as the household uses it.
+# handover-pack: its manual, warranty and certificates, as the household
+# and any future buyer rely on them.
+# The facts this pack's profile rows test, each as the plain question
+# the Sponsor answers when signing the project profile (D4).
+facts:
+  - {id: replacing_existing, question: "Is an existing kitchen being taken out?"}
+
+channels: [on-site, handover-pack]
+
+gates:
+  - {text: "First-fix electrics inspected before walls are plastered", point: hold, by: person}
+  - {text: "Electrical installation certificate test results within BS 7671 limits", point: hold, by: both}
+  - {text: "Gas appliance commissioned and its certificate issued by a Gas Safe registered engineer", point: hold, by: person}
+  - {text: "Water pipework pressure test, with the householder given notice to watch", point: witness, by: person}
+  - {text: "Building control completion certificate filed in the handover pack", point: review, by: person}
+
+# I10 for renovation (stub): certify a system once, not each item on it.
+inspection_policy:
+  - "A circuit, gas supply or water system is tested and certified once at its own connection; each fitted item on it is checked only for its own connection"
+  - "A householder walk-through covers the finished kitchen once, not one per fitted item"
+
+environment_readiness:
+  - {point: 1, means: "An asbestos survey exists for a building built before 2000, and nothing found blocks the planned work"}
+  - {point: 2, means: "Water, gas and electricity can be isolated where the work is planned"}
+  - {point: 3, means: "Building control has been notified, or the work is certified under a competent person scheme"}
+
+authorities:
+  - {channel: on-site, design: "The kitchen designer's plan, to the Building Regulations Approved Documents", review: The building control body}
+  - {channel: handover-pack, design: "A handover pack template: manual, warranty and certificate per item", review: The householder}
+
+# Role bars: EQF levels map to the UK Regulated Qualifications Framework
+# roughly as EQF n ≈ RQF n-1 (check against the UK's published referencing).
+level_framework: UK National Occupational Standards
+
+oracle_prompts:
+  - "Is every gas and electrical connection certified by a registered person (Gas Safe, a Part P competent person scheme)?"
+  - Can every isolation valve, stopcock and switch still be reached after fitting?
+  - "Does the handover pack hold the manual, warranty and certificate for every fitted item and connection?"
+  - Is the work site safe for the household while the kitchen is out of use?
+
+data_classes: [householder contact details, property access arrangements]

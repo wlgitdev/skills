@@ -1,0 +1,11 @@
+type: fitted-item
+means: Something fitted into the kitchen, such as a cabinet, worktop, sink or appliance
+rows:
+  - {step: install, generic: bring-into-being, applies_when: always, provenance: renovation pack 0.1.0, last_triggered: null}
+  - {step: everyday-use, generic: use, applies_when: always, provenance: renovation pack 0.1.0, last_triggered: null}
+  - {step: adjust-or-replace, generic: change, applies_when: always, provenance: renovation pack 0.1.0, last_triggered: null}
+  - {step: remove-and-dispose, generic: end, applies_when: always, provenance: renovation pack 0.1.0, last_triggered: null}
+  - {step: dispose-of-old-kitchen, generic: end, applies_when: {replacing_existing: true}, provenance: renovation pack 0.1.0, last_triggered: null}
+  - {step: kitchen-out-of-use, generic: empty, applies_when: always, provenance: renovation pack 0.1.0, last_triggered: null}
+  - {step: fault-on-first-use, generic: failed, applies_when: always, provenance: renovation pack 0.1.0, last_triggered: null}
+  - {step: unauthorised-alteration, generic: denied, applies_when: always, provenance: renovation pack 0.1.0, last_triggered: null}

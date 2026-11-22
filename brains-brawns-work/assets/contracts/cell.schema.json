@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/cell.schema.json",
+  "title": "Cells",
+  "description": "Product × lifecycle step × channel, as scripts/expand.py writes them (D13).",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "product",
+      "step",
+      "generic",
+      "channel",
+      "status",
+      "provenance"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[^/]+/[^/]+/[^/]+$",
+        "description": "product/step/channel"
+      },
+      "product": {
+        "type": "string",
+        "minLength": 1
+      },
+      "step": {
+        "type": "string",
+        "minLength": 1
+      },
+      "generic": {
+        "type": "string",
+        "minLength": 1
+      },
+      "channel": {
+        "type": "string",
+        "minLength": 1
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "planned",
+          "built",
+          "untraced",
+          "excepted",
+          "blank"
+        ]
+      },
+      "provenance": {
+        "type": "string",
+        "minLength": 1
+      },
+      "work_package": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "exception": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  }
+}

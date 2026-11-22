@@ -1,0 +1,606 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/line.schema.json",
+  "title": "Line policies",
+  "description": "line.yaml: the only source for stations, statuses, transitions, duty owners, WIP, tolerances and independence. render.py checks it against this before rendering. Every lane, role, duty, status, flag and contract carries a plain name for people.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "stations",
+    "lanes",
+    "roles",
+    "duties",
+    "statuses",
+    "flags",
+    "transitions",
+    "returns",
+    "wip",
+    "tolerances",
+    "independence",
+    "qualifiers",
+    "cause_classes",
+    "classification",
+    "exception_triggers",
+    "no_answer",
+    "metrics",
+    "links",
+    "contracts"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "stations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "purpose"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "lanes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "when",
+          "plain",
+          "place",
+          "icon"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "when": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ordered": {
+            "type": "boolean",
+            "description": "false when the group's steps run side by side, so its map draws no arrows between boxes. Defaults to true."
+          },
+          "plain": {
+            "$ref": "#/$defs/plain"
+          },
+          "place": {
+            "enum": [
+              "once",
+              "optional",
+              "repeats",
+              "side"
+            ],
+            "description": "Where the group sits on the overview map: once and repeats run in order (repeats come round each stage), optional may be skipped, side runs whenever needed."
+          },
+          "icon": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4,
+            "description": "One emoji that marks the group wherever the page for people names it, so a link reads at a glance."
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "kind",
+          "file",
+          "plain"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "brain",
+              "brawn",
+              "any"
+            ]
+          },
+          "file": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "plain": {
+            "$ref": "#/$defs/plain"
+          },
+          "highlight": {
+            "type": "boolean",
+            "description": "true to draw the role's steps in gold on the maps. Defaults to false."
+          }
+        }
+      }
+    },
+    "duties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "lane",
+          "station",
+          "role",
+          "file",
+          "plain"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^D[0-9]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lane": {
+            "type": "string",
+            "minLength": 1
+          },
+          "station": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "plain": {
+            "$ref": "#/$defs/plain"
+          },
+          "decide": {
+            "$ref": "#/$defs/decision"
+          }
+        }
+      }
+    },
+    "statuses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order",
+          "id",
+          "name",
+          "station",
+          "leaves_when",
+          "plain"
+        ],
+        "properties": {
+          "order": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "station": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "leaves_when": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "closed": {
+            "type": "boolean"
+          },
+          "plain": {
+            "$ref": "#/$defs/plain"
+          }
+        }
+      }
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "raised",
+          "cleared",
+          "effect",
+          "plain"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "raised": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cleared": {
+            "type": "string",
+            "minLength": 1
+          },
+          "effect": {
+            "type": "string",
+            "minLength": 1
+          },
+          "plain": {
+            "$ref": "#/$defs/plain"
+          }
+        }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "event",
+          "to",
+          "evidence"
+        ],
+        "properties": {
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1
+          },
+          "origin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "returns": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "wip": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "limit"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limit": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "tolerances": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time",
+        "cost",
+        "quality",
+        "scope",
+        "risk",
+        "benefit"
+      ],
+      "description": "PRINCE2's six tolerance areas.",
+      "properties": {
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cost": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quality": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk": {
+          "type": "string",
+          "minLength": 1
+        },
+        "benefit": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "independence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule",
+          "holder_of"
+        ],
+        "properties": {
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "holder_of": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cannot_hold": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "different_model_family_from": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "co_sign": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "qualifiers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "cause_classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "meaning",
+          "owner",
+          "action"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "meaning": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "classification": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "exception_triggers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "no_answer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base"
+      ],
+      "properties": {
+        "base": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "This repo's URL at the line version's tag, so a link for people opens the version a project runs on."
+        }
+      }
+    },
+    "contracts": {
+      "type": "object",
+      "description": "Every contract in assets/contracts, keyed by its name.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "plain"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "plain": {
+            "$ref": "#/$defs/plain"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "plain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "means"
+      ],
+      "description": "For people: a plain name from the holder's point of view, and one line on what it means for them. render.py refuses duty IDs, file paths and field names in either.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S+(\\s+\\S+){0,5}$",
+          "description": "Six words or fewer."
+        },
+        "means": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\n]+$",
+          "description": "One line: what this means for you."
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question",
+        "given",
+        "good",
+        "then"
+      ],
+      "description": "For a duty that asks a person to decide: the decision as the page for people shows it under the step. Every duty of a highlighted role needs one. render.py refuses duty IDs, file paths and field names here too.",
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\n]+$",
+          "description": "What you decide, as one question in plain words."
+        },
+        "given": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\n]+$",
+          "description": "What you're given to decide from."
+        },
+        "good": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\n]+$",
+          "description": "What a good answer looks like, with a real example."
+        },
+        "then": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\n]+$",
+          "description": "What happens after your answer."
+        }
+      }
+    }
+  }
+}

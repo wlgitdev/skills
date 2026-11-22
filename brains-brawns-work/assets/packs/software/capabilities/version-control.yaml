@@ -1,0 +1,12 @@
+id: version-control
+summary: Git-style branching and review of source, on top of record-store, for work whose product is itself files.
+operations:
+  - {name: branch, does: Work on a copy without touching the main line}
+  - {name: diff, does: Show what changed between two commits}
+  - {name: review, does: "Propose a branch's changes for review before they join the main line"}
+  - {name: merge, does: "Join a reviewed branch to the main line, keeping its history"}
+quality: [integrity, traceability]
+conformance:
+  - {id: VC1, operation: branch, given: A commit on a branch, expect: The main line is unchanged until the review is accepted}
+  - {id: VC2, operation: diff, given: Two commits, expect: Only the changed lines are reported}
+  - {id: VC3, operation: merge, given: An accepted review, expect: "The main line has the branch's commits, with authors"}

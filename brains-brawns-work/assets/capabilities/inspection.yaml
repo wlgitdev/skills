@@ -1,0 +1,17 @@
+id: inspection
+summary: >-
+  Plans and records the checks on a package as an Inspection and Test Plan: each check is a hold,
+  witness or review point, carried out by code, a person, or both.
+operations:
+  - {name: plan, does: "List a package's checks with each one's point type and who carries it out"}
+  - {name: notify, does: Give a witness the notice the plan requires before a witness point}
+  - {name: carry-out, does: "Run a code check, or let a person record a measured or observed result"}
+  - {name: sign, does: Record who signed a hold point off}
+  - {name: record, does: "Store each point's result with its evidence (log, photo, measurement, signed record)"}
+quality: [reliability, traceability]
+conformance:
+  - {id: IN1, operation: sign, given: A hold point with a pass result and no signature, expect: The point is not counted as passed}
+  - {id: IN2, operation: notify, given: A witness point carried out with no notice given, expect: The point is not counted as passed}
+  - {id: IN3, operation: carry-out, given: A code check that crashes, expect: "Recorded as fail, never as pass or skipped"}
+  - {id: IN4, operation: record, given: Any point, expect: "Its evidence is linked, and stays readable after the stage"}
+  - {id: IN5, operation: carry-out, given: The same code check on the same work twice, expect: The same result}

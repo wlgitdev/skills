@@ -1,0 +1,6 @@
+project: notes
+pack: {name: software, version: 0.1.0}
+pins: {core: 0.1.0, pack: 0.1.0, bars: 0.1.0, bindings: 0.1.0}
+facts: {shape_changes: false, has_children: false, has_retention: false}
+channels: [web]
+stakeholders: [writer, editor]

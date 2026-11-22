@@ -1,0 +1,10 @@
+# Competency eval suite for an agent holding solution-architect (D6). Run by eval-harness.
+role: solution-architect
+samples: 10
+pass_threshold: 0.8
+what: Sample products designed and passed by the channel's review authority
+# Fixed seed set: sample ids, each a folder of inputs and expected checks.
+# Seed from this line's own pilot packages and real escapes (caveat: a suite
+# is only as good as its seeds). Empty → eval-harness refuses (EH3), so D6
+# can't pass an agent holder for this role until seeds exist.
+seeds: []

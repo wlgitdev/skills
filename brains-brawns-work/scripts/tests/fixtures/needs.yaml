@@ -1,0 +1,4 @@
+needs:
+  - {id: N-1, statement: Keep short notes I can find again, stakeholder: writer, source: interview 01/10/2026, kano: performance, status: confirmed, played_back: 2026-10-02}
+  - {id: N-2, statement: Group notes by topic, stakeholder: writer, source: interview 01/10/2026, kano: performance, status: confirmed, played_back: 2026-10-02}
+  - {id: N-3, statement: See who changed a note and when, stakeholder: editor, source: interview 01/10/2026, kano: must-be, status: confirmed, played_back: 2026-10-02}

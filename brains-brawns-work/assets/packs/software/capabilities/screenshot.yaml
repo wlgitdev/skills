@@ -1,0 +1,8 @@
+id: screenshot
+summary: Captures any screen (a browser page, or a terminal from a virtual terminal) at named sizes, terminal widths and colour schemes, headless.
+operations:
+  - {name: capture, does: "Capture a screen at a size and colour scheme"}
+quality: [determinism]
+conformance:
+  - {id: SC1, operation: capture, given: The same screen and settings twice, expect: Images that match within the tool's stated tolerance}
+  - {id: SC2, operation: capture, given: Every size and scheme AGENTS.md names, expect: One image each}

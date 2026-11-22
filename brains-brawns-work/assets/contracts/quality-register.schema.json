@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/quality-register.schema.json",
+  "title": "Quality register",
+  "description": "registers/quality.yaml: every finding and escape, kept by the Configuration Librarian (D29).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "findings"
+  ],
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "finding.schema.json"
+          },
+          {
+            "$ref": "escape.schema.json"
+          }
+        ]
+      }
+    }
+  }
+}

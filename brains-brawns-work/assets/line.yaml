@@ -1,0 +1,437 @@
+# The line's policies. The only source for stations, statuses, transitions,
+# who owns each duty, WIP, tolerances and independence.
+# references/charter.md, the page for people (references/line-map.md), the
+# rules for messages to people (references/talking-to-people.md) and the
+# index in SKILL.md are rendered from this file by scripts/render.py;
+# `render.py --check` fails when any has drifted, or a role or duty file
+# disagrees with what is declared here. Change this file only through a
+# versioned release (D37).
+
+version: 1.0.0
+
+# Where links for people point: this repo's main branch, so a link opens
+# when tapped on a phone.
+links:
+  base: https://github.com/wlgitdev/skills/blob/main/brains-brawns-work
+
+stations:
+  - id: Plan
+    purpose: Decide what to make and how, before anyone makes it
+  - id: Do
+    purpose: Make one work package, exactly as planned
+  - id: Check
+    purpose: Prove the work meets its package, by code then by an independent eye
+  - id: Try
+    purpose: Use what was made, as a stakeholder would, once per stage
+  - id: Accept
+    purpose: The Sponsor's go or kill on the stage's items
+  - id: Line
+    purpose: Run, measure and change the line itself
+
+# place: where a group sits on the overview map. once and repeats run in
+# order (repeats come round again each stage), optional may be skipped, and
+# side runs whenever it's needed.
+lanes:
+  - id: initiate
+    name: Initiate
+    when: Once per project
+    place: once
+    icon: 🏁
+    plain: {name: "Setup", means: "Once, at the start: agree the goals, limits and yes/no answers, the tools, and who does each job."}
+  - id: survey
+    name: Survey
+    when: Existing work with no baseline
+    place: optional
+    icon: 🔍
+    plain: {name: "Record what exists", means: "Only when replacing something that already exists, such as a spreadsheet; new work skips it."}
+  - id: stage
+    name: Stage
+    when: Each stage boundary, rolling wave
+    place: repeats
+    icon: 🗓️
+    plain: {name: "Stage", means: "Repeats for every stage: plan what the stage makes; its last step, carry on or stop, comes after the work is tried."}
+  - id: item
+    name: Item
+    when: Per work package
+    place: repeats
+    icon: 🔨
+    plain: {name: "One job", means: "Runs once for each job, many times in a stage: write it up, do it, check it."}
+  - id: try
+    name: Try
+    when: Per stage, batched
+    place: repeats
+    icon: 🧪
+    plain: {name: "Try it out", means: "Once per stage, after its jobs are checked: use the work as a real user would."}
+  - id: nonconformity
+    name: Nonconformity
+    when: A report from use
+    place: side
+    icon: 🚨
+    plain: {name: "Problems from use", means: "Whenever someone reports a problem with finished work."}
+  - id: flow
+    name: Flow
+    when: Continuous
+    place: side
+    icon: 🔄
+    plain: {name: "Day-to-day running", means: "All the time, alongside everything: moving work on, and questions for the Sponsor."}
+    ordered: false  # its steps run side by side, so its map draws no arrows
+  - id: close
+    name: Close
+    when: Stage or project end
+    place: repeats
+    icon: 📈
+    plain: {name: "Close and improve", means: "At the end of each stage and of the project: change how the work runs so problems don't repeat."}
+
+roles:
+  sponsor:
+    highlight: true  # drawn in gold on the maps: its steps stop the line until answered
+    plain: {name: "The person who decides", means: "You own the project: you set its limits, sign its key choices and decide whether to carry on or stop."}
+    name: Project Sponsor
+    kind: brain
+    file: references/roles/brains/sponsor.md
+  process-owner:
+    plain: {name: "Keeper of how work runs", means: "You decide who does each job and approve changes to the method."}
+    name: Process Owner
+    kind: brain
+    file: references/roles/brains/process-owner.md
+  business-analyst:
+    plain: {name: "Voice of the people served", means: "You find out what people need and check you've understood them."}
+    name: Business Analyst
+    kind: brain
+    file: references/roles/brains/business-analyst.md
+  project-manager:
+    plain: {name: "Planner and reporter", means: "You plan each stage, report how it went and recommend what to do next."}
+    name: Project Manager
+    kind: brain
+    file: references/roles/brains/project-manager.md
+  solution-architect:
+    plain: {name: "Designer of how things are made", means: "You record what already exists and decide how each new thing is built."}
+    name: Solution Architect
+    kind: brain
+    file: references/roles/brains/solution-architect.md
+  qa-reviewer:
+    plain: {name: "Independent reviewer", means: "You check plans and finished work with fresh eyes, separate from whoever made them."}
+    name: Quality Assurance Reviewer
+    kind: brain
+    file: references/roles/brains/qa-reviewer.md
+  acceptance-tester:
+    plain: {name: "Tries it as a real user", means: "You use each stage's work as its users would, and report what's wrong."}
+    name: Acceptance Tester
+    kind: brain
+    file: references/roles/brains/acceptance-tester.md
+  platform-engineer:
+    plain: {name: "Looks after the tools", means: "You pick, set up and review the tools every job relies on."}
+    name: Platform Engineer
+    kind: brain
+    file: references/roles/brains/platform-engineer.md
+  estimator:
+    plain: {name: "Lists every case to check", means: "You work out, from fixed checklists, every situation each thing must handle."}
+    name: Estimator
+    kind: brawn
+    file: references/roles/brawns/estimator.md
+  work-planner:
+    plain: {name: "Writes up each job", means: "You turn designs into complete jobs a worker can follow without asking."}
+    name: Work Planner
+    kind: brawn
+    file: references/roles/brawns/work-planner.md
+  technician:
+    plain: {name: "Does the work", means: "You do each job exactly as written, and stop rather than guess."}
+    name: Technician
+    kind: brawn
+    file: references/roles/brawns/technician.md
+  qc-inspector:
+    plain: {name: "Runs the checks", means: "You run the required checks and compare plans, by fixed rules."}
+    name: QC Inspector
+    kind: brawn
+    file: references/roles/brawns/qc-inspector.md
+  qc-analyst:
+    plain: {name: "Sorts problems by rule", means: "You file each problem by fixed rules so it goes back to the right step."}
+    name: QC Analyst
+    kind: brawn
+    file: references/roles/brawns/qc-analyst.md
+  configuration-librarian:
+    plain: {name: "Keeps the records", means: "You move work between steps on evidence, and keep every log current."}
+    name: Configuration Librarian
+    kind: brawn
+    file: references/roles/brawns/configuration-librarian.md
+  scheduler:
+    plain: {name: "Starts and restarts workers", means: "You start whoever should pick up work, and take back work that is stuck."}
+    name: Scheduler
+    kind: brawn
+    file: references/roles/brawns/scheduler.md
+  pmo-analyst:
+    plain: {name: "Keeps the numbers", means: "You gather each stage's figures and report what the checklists missed."}
+    name: PMO Analyst
+    kind: brawn
+    file: references/roles/brawns/pmo-analyst.md
+  any:
+    plain: {name: "Anyone on the project", means: "Whatever your job, this applies to you."}
+    name: Any role
+    kind: any
+    file: null
+
+duties:
+  - {id: D1, name: Draft the mandate, lane: initiate, station: Line, role: project-manager, file: references/duties/d01-draft-the-mandate.md,
+     plain: {name: "Write the project's goals and limits", means: "You set out why the project exists, what it must deliver and how far it may overrun, for the Sponsor to sign."}}
+  - {id: D2, name: Sign the mandate and tolerances, lane: initiate, station: Line, role: sponsor, file: references/duties/d02-sign-the-mandate.md,
+     plain: {name: "Sign the goals and limits", means: "You agree why the project exists and how much time, money or scope can slip before you're asked again."},
+     decide: {question: "Are these the right goals, and how far may time, money or scope slip before you're asked again?", given: "The draft goals and limits, in one page.",
+       good: "Yes, or one change with its number: \"Yes, but the stage may run 3 days late, not 2.\"",
+       then: "The project type is chosen next. You're asked again only if a limit is broken."}}
+  - {id: D3, name: Choose the pack and draft the project profile, lane: initiate, station: Line, role: project-manager, file: references/duties/d03-draft-the-project-profile.md,
+     plain: {name: "Choose the project type and answers", means: "You pick the kind of work this is and answer its yes/no questions, which decide what gets checked."}}
+  - {id: D4, name: Sign the project profile, lane: initiate, station: Line, role: sponsor, file: references/duties/d04-sign-the-project-profile.md,
+     plain: {name: "Sign the project's yes/no answers", means: "You confirm the answers to the project's yes/no questions; they decide what gets built and checked."},
+     decide: {question: "Are the proposed answers to the project's yes/no questions right?", given: "Each yes/no question, with the answer proposed and why.",
+       good: "Yes, or the questions you'd answer differently: \"No to 'Do some records belong to other records?': an order stands alone.\"",
+       then: "The tools are chosen next. Your answers decide what gets built and checked from now on."}}
+  - {id: D5, name: Bind capabilities and check environment readiness, lane: initiate, station: Line, role: platform-engineer, file: references/duties/d05-bind-capabilities.md,
+     plain: {name: "Choose the tools and check readiness", means: "You pick the tool for each job and confirm everything is in place before work starts."}}
+  - {id: D6, name: Assign holders against their bars, lane: initiate, station: Line, role: process-owner, file: references/duties/d06-assign-holders.md,
+     plain: {name: "Choose who does each job", means: "You pick a person or agent for each job, check they're skilled enough for it, and note how each one reads and where to reach them."},
+     decide: {question: "Who should do each job, and is each one skilled enough for it?", given: "Each job, who could do it, the evidence they're skilled enough, and how each one gets messages.",
+       good: "A holder per job, each with evidence: \"The shop manager tries out the order screen: they take orders every day.\"",
+       then: "Each job goes to its holder, and work can start."}}
+  - {id: D7, name: Write the baseline, lane: survey, station: Plan, role: solution-architect, file: references/duties/d07-write-the-baseline.md,
+     plain: {name: "Describe what already exists", means: "You record the existing work as it is today, so every change starts from a known point."}}
+  - {id: D8, name: Confirm the baseline, lane: survey, station: Plan, role: sponsor, file: references/duties/d08-confirm-the-baseline.md,
+     plain: {name: "Confirm the record of existing work", means: "You check the description of what exists today is right before anything is changed."},
+     decide: {question: "Does this describe what exists today, with nothing missing?", given: "A description of the existing work, such as every sheet and column of the current spreadsheet.",
+       good: "Yes, or what's missing or wrong: \"Missing: the sheet for wedding cake deposits.\"",
+       then: "The first stage is planned from this description."}}
+  - {id: D9, name: Intake, lane: stage, station: Plan, role: business-analyst, file: references/duties/d09-intake.md,
+     plain: {name: "Gather and confirm the stage's needs", means: "You collect what people need from the next stage and read it back to them until they agree."}}
+  - {id: D10, name: PBS for the next stage, lane: stage, station: Plan, role: project-manager, file: references/duties/d10-pbs.md,
+     plain: {name: "List the things to make", means: "You break the next stage into the things it must produce, each tied to a need."}}
+  - {id: D11, name: Blind PBS, lane: stage, station: Plan, role: qa-reviewer, file: references/duties/d11-blind-pbs.md,
+     plain: {name: "Make an independent second list", means: "You make your own list of things to produce without seeing the first one, as an independent check."}}
+  - {id: D12, name: Diff traced pairs, lane: stage, station: Plan, role: qc-inspector, file: references/duties/d12-diff-traced-pairs.md,
+     plain: {name: "Compare the two lists", means: "You line up both lists of things to make and flag every place they disagree."}}
+  - {id: D13, name: Expand cells, lane: stage, station: Plan, role: estimator, file: references/duties/d13-expand-cells.md,
+     plain: {name: "Work out every case to check", means: "You list every situation each thing must handle, such as creating, changing, removing, empty and error, from fixed checklists."}}
+  - {id: D14, name: Design per product, lane: stage, station: Plan, role: solution-architect, file: references/duties/d14-design.md,
+     plain: {name: "Design each thing", means: "You decide how each thing will be made and how its quality will be judged."}}
+  - {id: D15, name: Definition of Ready, lane: stage, station: Plan, role: qa-reviewer, file: references/duties/d15-definition-of-ready.md,
+     plain: {name: "Check a job can start", means: "You confirm a job has everything it needs, with no open decisions, before anyone starts it."}}
+  - {id: D16, name: Stage report data, lane: stage, station: Line, role: pmo-analyst, file: references/duties/d16-stage-report-data.md,
+     plain: {name: "Gather the stage's figures", means: "You collect the stage's numbers: what passed first time, what came back, and the time and cost used."}}
+  - {id: D17, name: Stage report and recommendation, lane: stage, station: Line, role: project-manager, file: references/duties/d17-stage-report.md,
+     plain: {name: "Write the stage report and advice", means: "You sum up how the stage went and recommend whether to carry on or stop."}}
+  - {id: D18, name: Go or kill, lane: stage, station: Accept, role: sponsor, file: references/duties/d18-go-or-kill.md,
+     plain: {name: "Decide: carry on or stop", means: "You read the stage report and decide whether the stage's work is accepted and the next stage starts."},
+     decide: {question: "Accept this stage's work and start the next stage, or stop?", given: "The stage report: what was made, what came back, the time and cost used, and a recommendation.",
+       good: "Carry on or stop, with one line why: \"Carry on: orders work, and we're within budget.\"",
+       then: "Carry on: the work is accepted and the next stage is planned. Stop: this stage's work is dropped."}}
+  - {id: D19, name: Compile the work package, lane: item, station: Plan, role: work-planner, file: references/duties/d19-compile-the-work-package.md,
+     plain: {name: "Write up one job in full", means: "You put everything a worker needs into one job, with every decision already made."}}
+  - {id: D20, name: Backbrief, lane: item, station: Do, role: technician, file: references/duties/d20-backbrief.md,
+     plain: {name: "Restate the job before starting", means: "Before starting, you restate the job in your own words; any mismatch sends it back to be fixed."}}
+  - {id: D21, name: Do the work, lane: item, station: Do, role: technician, file: references/duties/d21-do-the-work.md,
+     plain: {name: "Do the job as written", means: "You do exactly what the job says, and stop rather than guess when something isn't decided."}}
+  - {id: D22, name: Gate, lane: item, station: Check, role: qc-inspector, file: references/duties/d22-gate.md,
+     plain: {name: "Run the job's required checks", means: "You run every check the finished job must pass and confirm every required sign-off is in place."}}
+  - {id: D23, name: Inspect, lane: item, station: Check, role: qa-reviewer, file: references/duties/d23-inspect.md,
+     plain: {name: "Review the finished job", means: "You look over the finished work with fresh eyes and note anything wrong."}}
+  - {id: D24, name: Classify by rule, lane: item, station: Check, role: qc-analyst, file: references/duties/d24-classify.md,
+     plain: {name: "Sort problems by fixed rules", means: "You file each problem found by rule: what kind it is and which step it goes back to."}}
+  - {id: D25, name: Judge findings with no cell, lane: item, station: Check, role: qa-reviewer, file: references/duties/d25-judge-findings.md,
+     plain: {name: "Judge problems nobody planned for", means: "You decide whether a problem no checklist covered is a real fault, new work, or a question for the Sponsor."},
+     decide: {question: "Is this problem a real fault, new work, or a question for the Sponsor?", given: "The problem found, and the checklists it fell outside.",
+       good: "One of the three, with why: \"A real fault: anyone would expect a cancelled order to leave the bake list.\"",
+       then: "A fault goes back to be fixed, new work waits for a later stage, and a question goes to the Sponsor."}}
+  - {id: D26, name: Explore, lane: try, station: Try, role: acceptance-tester, file: references/duties/d26-explore.md,
+     plain: {name: "Try the work as a user", means: "You use what the stage made the way a real user would, and note anything that feels wrong."}}
+  - {id: D27, name: Receive an in-use report, lane: nonconformity, station: Line, role: business-analyst, file: references/duties/d27-receive-a-report.md,
+     plain: {name: "Take in a problem from use", means: "You record a problem someone hit while using the finished work, and read it back to them."}}
+  - {id: D28, name: Match a report to a cell, lane: nonconformity, station: Line, role: qc-analyst, file: references/duties/d28-match-to-a-cell.md,
+     plain: {name: "Trace a reported problem back", means: "You find which planned check should have caught a reported problem, and send it back there."}}
+  - {id: D29, name: Move items and keep registers, lane: flow, station: Line, role: configuration-librarian, file: references/duties/d29-move-items.md,
+     plain: {name: "Move work along and keep records", means: "You move each piece of work to its next step once the evidence is there, and keep the logs current."}}
+  - {id: D30, name: Start holders and reclaim stalled work, lane: flow, station: Line, role: scheduler, file: references/duties/d30-start-holders.md,
+     plain: {name: "Start workers and restart stuck work", means: "You start whoever picks up waiting work, and take back work that has run past its time limit."}}
+  - {id: D31, name: Raise an exception, lane: flow, station: Line, role: any, file: references/duties/d31-raise-an-exception.md,
+     plain: {name: "Stop and ask the Sponsor", means: "When something goes outside the rules or limits, you hold that piece of work and send the Sponsor one message."}}
+  - {id: D32, name: Answer exceptions, lane: flow, station: Line, role: sponsor, file: references/duties/d32-answer-exceptions.md,
+     plain: {name: "Answer the questions waiting for you", means: "You answer each held question so the work it blocks can carry on; other work keeps going meanwhile."},
+     decide: {question: "Something stopped and needs your answer: which option do you choose?", given: "One message per stop: what happened, the options, and a recommendation.",
+       good: "One answer per question, as short as it can be: \"1. Yes. 2. No, orders are never deleted.\"",
+       then: "The held work carries on. With no answer it waits, and you're reminded after 2 days, then daily."}}
+  - {id: D33, name: Propose corrective actions, lane: close, station: Line, role: project-manager, file: references/duties/d33-propose-corrective-actions.md,
+     plain: {name: "Suggest fixes to how we work", means: "When a stage or project ends, you propose changes so the same problems don't happen again."}}
+  - {id: D34, name: Sign method and competence actions, lane: close, station: Line, role: process-owner, file: references/duties/d34-sign-corrective-actions.md,
+     plain: {name: "Approve fixes to methods and skills", means: "You agree changes to checklists, methods or the skills each job needs."},
+     decide: {question: "Should these changes to checklists, methods or skills go into the next version?", given: "Each proposed change, the problem it fixes, and how often that problem happened.",
+       good: "Yes or no per change: \"Yes to adding 'an order for a date that has passed' to the checklist.\"",
+       then: "Approved changes go into the next version, which running projects take at their next carry on or stop."}}
+  - {id: D35, name: Review bindings, lane: close, station: Line, role: platform-engineer, file: references/duties/d35-review-bindings.md,
+     plain: {name: "Review the tools in use", means: "You check whether each tool is still doing its job well, and swap it if not."}}
+  - {id: D36, name: Prune profiles and report miss rates, lane: close, station: Line, role: pmo-analyst, file: references/duties/d36-prune-and-report.md,
+     plain: {name: "Tidy checklists and report misses", means: "You remove checklist rows that never catch anything, and report how often each worker missed things."}}
+  - {id: D37, name: Release a new line version, lane: close, station: Line, role: process-owner, file: references/duties/d37-release-the-line.md,
+     plain: {name: "Publish a new method version", means: "You release approved changes to how the work runs, so running projects are never changed mid-stage."}}
+
+statuses:
+  - {order: 1, id: proposed, name: Proposed, station: Plan, leaves_when: Needs confirmed,
+     plain: {name: "Asked for, not yet confirmed", means: "Someone needs this; it waits until they confirm what they asked for."}}
+  - {order: 2, id: modelling, name: Modelling, station: Plan, leaves_when: "Diff resolved, cells expanded, design done, package compiled",
+     plain: {name: "Being planned", means: "The work is being broken down, designed and written up as a job."}}
+  - {order: 3, id: ready-check, name: Ready check, station: Plan, leaves_when: DoR passes,
+     plain: {name: "Checking it's ready to start", means: "Someone checks the job has everything it needs before work starts."}}
+  - {order: 4, id: ready, name: Ready, station: Do, leaves_when: Picked,
+     plain: {name: "Ready, waiting for a worker", means: "Fully planned; the next free worker picks it up."}}
+  - {order: 5, id: backbriefing, name: Backbriefing, station: Do, leaves_when: Backbrief matches,
+     plain: {name: "Worker saying the job back", means: "The worker restates the job before starting, to catch misunderstandings early."}}
+  - {order: 6, id: in-work, name: In work, station: Do, leaves_when: Done-means met,
+     plain: {name: "Being done", means: "Someone is doing the work now."}}
+  - {order: 7, id: gating, name: Gating, station: Check, leaves_when: "Gate green: every hold point signed, every point passed",
+     plain: {name: "Going through required checks", means: "The finished work is going through its required checks and sign-offs."}}
+  - {order: 8, id: inspecting, name: Inspecting, station: Check, leaves_when: No findings,
+     plain: {name: "Being reviewed", means: "An independent reviewer is looking over the finished work."}}
+  - {order: 9, id: awaiting-exploration, name: Awaiting exploration, station: Try, leaves_when: The stage's charter has been run,
+     plain: {name: "Waiting to be tried out", means: "Done and checked; waiting for someone to use it as a real user would."}}
+  - {order: 10, id: awaiting-acceptance, name: Awaiting stage acceptance, station: Accept, leaves_when: Go at D18,
+     plain: {name: "Waiting for the Sponsor's decision", means: "Everything is checked; at the end of the stage the Sponsor decides whether it's accepted."}}
+  - {order: 11, id: done, name: Done, station: null, leaves_when: null, closed: true,
+     plain: {name: "Accepted and finished", means: "The Sponsor accepted it; nothing more to do unless a problem turns up in use."}}
+  - {order: 12, id: withdrawn, name: Withdrawn, station: null, leaves_when: null, closed: true,
+     plain: {name: "Dropped", means: "It won't be made: the Sponsor stopped it, or the need was withdrawn."}}
+  - {order: null, id: returned, name: Returned, station: null, leaves_when: Fixed at its origin station,
+     plain: {name: "Sent back to be fixed", means: "A problem was found; it goes back to the step where the problem started."}}
+
+# A flag, not a status: the item holds where it is until the Sponsor answers.
+flags:
+  - id: exception
+    plain: {name: "On hold for the Sponsor", means: "Something broke the rules or limits; this piece waits for the Sponsor's answer while other work carries on."}
+    name: Exception
+    raised: An exception is raised on the item (D31)
+    cleared: The Sponsor answers it (D32)
+    effect: The item holds in place; nothing picks it; other items carry on
+
+# Every move an item can make. The mover is always D29, which reads the
+# evidence the named duty wrote; any other move is a fault (exception).
+transitions:
+  - {from: null, event: A confirmed need has no item, to: proposed, evidence: D9}
+  - {from: proposed, event: The need is played back and confirmed, to: modelling, evidence: D9}
+  - {from: proposed, event: The need is withdrawn after a red card, to: withdrawn, evidence: D32}
+  - {from: modelling, event: "Traced pairs resolved, cells expanded, design recorded and the package compiled", to: ready-check, evidence: D19}
+  - {from: ready-check, event: Definition of Ready passes, to: ready, evidence: D15}
+  - {from: ready-check, event: Definition of Ready fails, to: returned, origin: Plan, evidence: D15}
+  - {from: ready, event: Picked by a Technician the Scheduler started, to: backbriefing, evidence: D30}
+  - {from: backbriefing, event: The backbrief matches the package, to: in-work, evidence: D20}
+  - {from: backbriefing, event: The backbrief does not match; fails closed to D19 (input) or D14 (method), to: returned, origin: Plan, evidence: D20}
+  - {from: in-work, event: Every done-means line is met, to: gating, evidence: D21}
+  - {from: in-work, event: The Technician was asked to decide and failed closed, to: returned, origin: Plan, evidence: D21}
+  - {from: gating, event: Gate green, to: inspecting, evidence: D22}
+  - {from: gating, event: Gate red; the finding classified, to: returned, origin: per finding, evidence: D24}
+  - {from: inspecting, event: No findings, to: awaiting-exploration, evidence: D23}
+  - {from: inspecting, event: Findings classified as defects, to: returned, origin: per finding, evidence: D24}
+  - {from: awaiting-exploration, event: The stage's charter run with no defect against the item, to: awaiting-acceptance, evidence: D26}
+  - {from: awaiting-exploration, event: An observation classified as a defect against the item, to: returned, origin: per finding, evidence: D24}
+  - {from: awaiting-acceptance, event: Go at the stage boundary, to: done, evidence: D18}
+  - {from: awaiting-acceptance, event: Kill at the stage boundary, to: withdrawn, evidence: D18}
+  - {from: returned, event: "Fixed: re-enters its origin station (Plan → Modelling, Do → Ready, Check → Gating)", to: per origin, evidence: origin duty}
+  - {from: done, event: An in-use report matched to the item's cell, to: returned, origin: per finding, evidence: D28}
+
+# Re-entry status per origin station for a returned item.
+returns:
+  Plan: modelling
+  Do: ready
+  Check: gating
+
+wip:
+  - {status: in-work, limit: One package per Technician holder}
+  - {status: inspecting, limit: One package per QA Reviewer run}
+  - {status: awaiting-acceptance, limit: One stage's items}
+
+# PRINCE2's six tolerance areas. Cost is in the mandate's unit (money,
+# hours, tokens or any other).
+tolerances:
+  time: Stage end +2 days
+  cost: Stage budget +10%
+  quality: 0 repeated escapes
+  scope: 0 unexcepted cells
+  risk: No new risk above the mandate's appetite
+  benefit: None by default; the mandate sets one where benefits are measured during the project
+
+independence:
+  - rule: The QA Reviewer holder can't hold Business Analyst, Project Manager or Solution Architect on the same project.
+    holder_of: qa-reviewer
+    cannot_hold: [business-analyst, project-manager, solution-architect]
+  - rule: "The QA Reviewer is a different holder from every author role. Where both are agents, it also runs on a different model family where model-routing allows; otherwise its results are marked reduced independence."
+    holder_of: qa-reviewer
+    different_model_family_from: [business-analyst, project-manager, solution-architect, work-planner, technician]
+  - rule: The Acceptance Tester can't hold any author role for the products under test.
+    holder_of: acceptance-tester
+    cannot_hold: [business-analyst, project-manager, solution-architect, work-planner, technician]
+  - rule: The Process Owner can't sign a corrective action that changes a bar it is itself measured against; the Sponsor co-signs those.
+    holder_of: process-owner
+    co_sign: sponsor
+
+qualifiers: [Missing, Incorrect, Extraneous]
+
+cause_classes:
+  - {id: competence, name: Competence, meaning: "The holder was below the bar, or the bar missed a skill", owner: process-owner, action: "Re-test, re-assign, raise the bar"}
+  - {id: method, name: Method, meaning: "A profile, policy or template is missing or wrong", owner: process-owner, action: "Profile row, policy change"}
+  - {id: tooling, name: Tooling, meaning: A product failed its capability's needs, owner: platform-engineer, action: "Review the binding, swap"}
+  - {id: input, name: Input, meaning: An upstream artefact was defective, owner: origin station, action: Rework upstream}
+  - {id: measurement, name: Measurement, meaning: "A gate or check missed it, or was wrong", owner: platform-engineer + qa-reviewer, action: Fix the check}
+  - {id: environment, name: Environment, meaning: "Runtime, service or secret fault", owner: platform-engineer, action: Fix the runtime}
+
+classification:
+  - A finding linked to a failed cell, check or quality criterion → defect.
+  - A finding with no cell → QA Reviewer (D25). Must-be (Kano) or inconsistent with the product (HICCUPPS) → defect, Plan, Missing, plus a candidate profile row. Genuinely new scope → backlog. Can't decide → Sponsor batch.
+  - A finding in use → escape (D28).
+
+exception_triggers:
+  - {id: tolerance-breach, text: A tolerance breach}
+  - {id: repeat-escape, text: A repeat escape on the same profile row or cause class}
+  - {id: tooling-or-environment, text: Any tooling or environment fault}
+  - {id: unexplained-status, text: A status the policies don't explain}
+  - {id: brawn-failed-closed-twice, text: A brawn failing closed twice on one package}
+  - {id: holder-below-bar, text: A holder below the bar with no replacement}
+  - {id: red-card, text: A red card the Business Analyst can't resolve with the stakeholder}
+  - {id: cell-omission, text: A cell to be left out (I2); only a Sponsor-approved exception removes it}
+  - {id: decision, text: "A finding the QA Reviewer can't classify, for the Sponsor's batch"}
+
+no_answer: >-
+  The item holds, other items carry on, and the exception is re-sent after
+  48 h and then daily. Nothing defaults automatically except must-be rows the
+  profile already sets.
+
+# Every contract in assets/contracts, with its plain name for people.
+contracts:
+  adr: {file: assets/contracts/adr.schema.json, plain: {name: "Record of a tool decision", means: "Why a tool was chosen, swapped or kept, written down once."}}
+  backbrief: {file: assets/contracts/backbrief.schema.json, plain: {name: "Worker's restatement of a job", means: "The worker's own words for what a job asks, written before starting."}}
+  binding: {file: assets/contracts/binding.schema.json, plain: {name: "List of tools in use", means: "Which tool does each job on a project, and when it was last reviewed."}}
+  capability: {file: assets/contracts/capability.schema.json, plain: {name: "What a kind of tool does", means: "The jobs a kind of tool must handle, and the tests it must pass first."}}
+  cell: {file: assets/contracts/cell.schema.json, plain: {name: "List of cases to check", means: "Every situation each thing must handle, worked out from the checklists."}}
+  competence-register: {file: assets/contracts/competence-register.schema.json, plain: {name: "Who does each job", means: "Who holds each job, why they're fit for it, whether messages to them use everyday words or the method's own names, and where messages reach them."}}
+  escape: {file: assets/contracts/escape.schema.json, plain: {name: "Problem found in use", means: "A problem someone hit after the work was accepted."}}
+  exception: {file: assets/contracts/exception.schema.json, plain: {name: "Question for the Sponsor", means: "The one message the Sponsor gets when work is held, and their answer."}}
+  finding: {file: assets/contracts/finding.schema.json, plain: {name: "Problem found", means: "One problem: where it was found, and where it should have been caught."}}
+  inspection-record: {file: assets/contracts/inspection-record.schema.json, plain: {name: "Results of a job's checks", means: "What each required check found, and who signed it."}}
+  item-history: {file: assets/contracts/item-history.schema.json, plain: {name: "Where each piece of work went", means: "Each piece's steps through the stage, and whether it was accepted."}}
+  line: {file: assets/contracts/line.schema.json, plain: {name: "The method's rules", means: "The one source for the steps, who does what, the limits and the checks."}}
+  mandate: {file: assets/contracts/mandate.schema.json, plain: {name: "Project goals and limits", means: "Why the project exists, and how far it may slip before the Sponsor is asked."}}
+  model-diff: {file: assets/contracts/model-diff.schema.json, plain: {name: "Differences between the two lists", means: "Where the two independent lists of things to make disagree."}}
+  need-register: {file: assets/contracts/need-register.schema.json, plain: {name: "List of people's needs", means: "Every need the project serves, as each person confirmed it."}}
+  pack: {file: assets/contracts/pack.schema.json, plain: {name: "Kit for one kind of work", means: "The checklists, checks and tools for one kind of work, such as software or a kitchen refit."}}
+  product-breakdown: {file: assets/contracts/product-breakdown.schema.json, plain: {name: "List of things to make", means: "Everything a stage must produce, each tied to a need."}}
+  product-description: {file: assets/contracts/product-description.schema.json, plain: {name: "Description of one thing", means: "What one thing is, and how its quality is judged."}}
+  profile: {file: assets/contracts/profile.schema.json, plain: {name: "Checklist for one kind of thing", means: "The situations every thing of this kind must handle."}}
+  project-profile: {file: assets/contracts/project-profile.schema.json, plain: {name: "Project type and yes/no answers", means: "Which kit the project uses, its answers to the yes/no questions, and the versions it is fixed to."}}
+  quality-register: {file: assets/contracts/quality-register.schema.json, plain: {name: "Log of problems", means: "Every problem found, during the work or after it."}}
+  readiness: {file: assets/contracts/readiness.schema.json, plain: {name: "Ready-to-start result", means: "Whether a job, or the project's tools, are ready to start."}}
+  role-bar: {file: assets/contracts/role-bar.schema.json, plain: {name: "Skills a job needs", means: "What a person or agent must show before taking a job."}}
+  stage-report: {file: assets/contracts/stage-report.schema.json, plain: {name: "Stage report", means: "How the stage went, in figures and words, with a recommendation."}}
+  work-package: {file: assets/contracts/work-package.schema.json, plain: {name: "One job, fully written up", means: "Everything a worker needs for one job, with every decision made."}}
+
+metrics:
+  - First-pass yield and phase containment per station
+  - Qualifier mix
+  - Escapes per accepted item
+  - Cause-class mix
+  - Cell coverage
+  - Tolerance used
+  - Holder miss rate
+  - Findings and time per capability

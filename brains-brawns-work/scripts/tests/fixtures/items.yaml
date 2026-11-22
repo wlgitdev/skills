@@ -1,0 +1,6 @@
+stage: S1
+items:
+  - {id: I-1, status: done, entered: [Plan, Do, Check, Try, Accept]}
+  - {id: I-2, status: done, entered: [Plan, Do, Check, Try, Accept]}
+  - {id: I-3, status: returned, entered: [Plan, Do, Check]}
+  - {id: I-4, status: in-work, entered: [Plan, Do]}

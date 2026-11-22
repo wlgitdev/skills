@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/need-register.schema.json",
+  "title": "Need register",
+  "description": "Every need the project serves, played back to its stakeholder. Kept by the Business Analyst (D9, D27).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "needs"
+  ],
+  "properties": {
+    "needs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "statement",
+          "stakeholder",
+          "source",
+          "kano",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^N-[0-9]+$"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stakeholder": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kano": {
+            "type": "string",
+            "enum": [
+              "must-be",
+              "performance",
+              "attractive",
+              "indifferent"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "confirmed",
+              "red-card",
+              "withdrawn"
+            ]
+          },
+          "played_back": {
+            "type": "string",
+            "format": "date"
+          },
+          "red_card": {
+            "type": "string",
+            "description": "Why the need can't be taken as stated: conflicting, unclear, not a need, out of mandate."
+          }
+        }
+      }
+    }
+  }
+}

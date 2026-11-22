@@ -1,0 +1,21 @@
+# Generic lifecycle steps. Every pack product type maps its own steps onto
+# these; a type that leaves one out says why in `not_applicable`, or
+# scripts/expand.py refuses the profile (I2: completeness by default).
+# Source: SSADM entity life histories (birth, life, death) plus the
+# exceptional states every service must also handle.
+
+steps:
+  - id: bring-into-being
+    means: The product comes to exist (built, installed, connected, created)
+  - id: use
+    means: Someone relies on it as intended (lives in it, attends it, reads it)
+  - id: change
+    means: It is altered after it exists, including reversing a change
+  - id: end
+    means: It stops existing or being used (demolished, cancelled, retired, deleted)
+  - id: empty
+    means: There is none of it yet, and a stakeholder needs to know that (no replies yet, no records yet)
+  - id: failed
+    means: An attempt at any step above fails, and a stakeholder needs to know and recover (a joint leaks on test, a delivery is late, a save errors)
+  - id: denied
+    means: Someone not entitled to a step attempts it (an unregistered gas fitter, an unapproved change, a user without access)

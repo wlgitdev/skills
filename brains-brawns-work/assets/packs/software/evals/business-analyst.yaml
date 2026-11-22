@@ -1,0 +1,10 @@
+# Competency eval suite for an agent holding business-analyst (D6). Run by eval-harness.
+role: business-analyst
+samples: 10
+pass_threshold: 0.8
+what: Sample stakeholder requests turned into needs that name no solution and match a reference register
+# Fixed seed set: sample ids, each a folder of inputs and expected checks.
+# Seed from this line's own pilot packages and real escapes (caveat: a suite
+# is only as good as its seeds). Empty → eval-harness refuses (EH3), so D6
+# can't pass an agent holder for this role until seeds exist.
+seeds: []

@@ -1,0 +1,7 @@
+stage: S1
+author: qa-reviewer
+nodes:
+  - {id: R-0, name: Note keeping, parent: null, cites: [N-1, N-2, N-3]}
+  - {id: R-1, name: Note record, parent: R-0, type: owned-record, cites: [N-1]}
+  - {id: R-2, name: Note-topic link, parent: R-0, type: link, cites: [N-2]}
+  - {id: R-3, name: Change history, parent: R-0, type: append-only-log, cites: [N-3]}

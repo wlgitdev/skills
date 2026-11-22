@@ -1,0 +1,11 @@
+id: notify
+summary: Delivers an exception to the Sponsor and re-sends it until answered.
+operations:
+  - {name: send, does: "Deliver an exception in the template's format"}
+  - {name: resend, does: "Re-send an unanswered exception after 48 h, then daily"}
+  - {name: receipt, does: Record that it was delivered}
+quality: [delivery-assurance]
+conformance:
+  - {id: NO1, operation: send, given: An exception, expect: Delivered and a receipt recorded}
+  - {id: NO2, operation: resend, given: No answer after 48 h, expect: "Re-sent, and resends counted"}
+  - {id: NO3, operation: send, given: The channel down, expect: "Retried, then a tooling-or-environment exception by another route"}

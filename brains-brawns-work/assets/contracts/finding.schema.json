@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/finding.schema.json",
+  "title": "Finding",
+  "description": "One finding, with where it came from and where it should have been caught (ODC-style). Raised unclassified at D22, D23 or D26; D24 and D25 set the rest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "item",
+    "summary",
+    "evidence",
+    "found_at",
+    "cell",
+    "classification"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "item": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "Plan",
+        "Do",
+        "Check",
+        "Try",
+        "Accept",
+        "Line",
+        "In use"
+      ]
+    },
+    "should_catch": {
+      "type": "string",
+      "enum": [
+        "Plan",
+        "Do",
+        "Check",
+        "Try",
+        "Accept",
+        "Line",
+        "In use"
+      ]
+    },
+    "found_at": {
+      "type": "string",
+      "enum": [
+        "Plan",
+        "Do",
+        "Check",
+        "Try",
+        "Accept",
+        "Line",
+        "In use"
+      ]
+    },
+    "qualifier": {
+      "type": "string",
+      "enum": [
+        "Missing",
+        "Incorrect",
+        "Extraneous"
+      ]
+    },
+    "cause_class": {
+      "type": "string",
+      "enum": [
+        "competence",
+        "method",
+        "tooling",
+        "input",
+        "measurement",
+        "environment"
+      ]
+    },
+    "cell": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "check": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "holder": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "unclassified",
+        "defect",
+        "backlog",
+        "sponsor",
+        "escape"
+      ]
+    },
+    "judgement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis",
+        "reason"
+      ],
+      "properties": {
+        "basis": {
+          "type": "string",
+          "enum": [
+            "must-be",
+            "hiccupps",
+            "new-scope",
+            "undecided"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "candidate_profile_row": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "if": {
+    "properties": {
+      "classification": {
+        "const": "unclassified"
+      }
+    }
+  },
+  "else": {
+    "required": [
+      "origin",
+      "should_catch",
+      "qualifier",
+      "cause_class",
+      "holder"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+# Role aliases and skills for the renovation pack. Skills are named from the
+# UK National Occupational Standards; look up each one's code at
+# ukstandards.org.uk before relying on it. Some work also needs a statutory
+# registration on top of the bar: Gas Safe for gas, a Part P competent person
+# scheme for electrics. Every role here is expected to be held by a person,
+# so the pack has no agent eval suites yet.
+framework: UK National Occupational Standards
+roles:
+  sponsor:            {alias: Householder, skills: []}
+  process-owner:      {alias: Main contractor, skills: [{name: manage quality systems in construction}]}
+  business-analyst:   {alias: Kitchen designer, skills: [{name: agree client requirements}]}
+  project-manager:    {alias: Main contractor, skills: [{name: plan and manage construction projects}]}
+  solution-architect: {alias: Kitchen designer, skills: [{name: produce kitchen designs}]}
+  qa-reviewer:        {alias: Independent surveyor, skills: [{name: inspect building work for compliance}]}
+  acceptance-tester:  {alias: Householder, skills: []}
+  platform-engineer:  {alias: Main contractor, skills: []}
+  work-planner:       {alias: Site supervisor, skills: [{name: plan work activities on site}]}
+  technician:         {alias: Tradesperson (fitter, plumber, electrician, gas engineer), skills: [{name: install kitchen units and worktops}, {name: install plumbing systems}, {name: install electrical systems}, {name: install gas appliances, registration: Gas Safe}]}
+  estimator:          {skills: []}
+  qc-inspector:       {alias: Site supervisor, skills: []}
+  qc-analyst:         {skills: []}
+  configuration-librarian: {skills: []}
+  scheduler:          {alias: Site supervisor, skills: []}
+  pmo-analyst:        {skills: []}

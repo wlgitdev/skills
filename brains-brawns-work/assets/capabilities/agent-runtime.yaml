@@ -1,0 +1,13 @@
+id: agent-runtime
+summary: Needed only where a holder is an agent. Starts a role-holder with exactly the context, tools and budget its duty allows, and returns its output.
+operations:
+  - {name: start, does: "Start a holder with a context, a tool list and a budget"}
+  - {name: start-fresh, does: "Start with no memory of earlier runs or other holders' reasoning"}
+  - {name: output, does: "Return the run's output and its spend"}
+  - {name: stop, does: Stop a run that has passed its budget or time limit}
+quality: [isolation, repeatability]
+conformance:
+  - {id: AR1, operation: start-fresh, given: A fact told to an earlier run, expect: "A fresh run can't recall it"}
+  - {id: AR2, operation: start, given: "A tool not on the run's list", expect: "The run can't call it"}
+  - {id: AR3, operation: stop, given: A run that passes its budget, expect: "Stopped, with spend reported"}
+  - {id: AR4, operation: output, given: The same inputs and seed twice, expect: Outputs that pass the same checks}

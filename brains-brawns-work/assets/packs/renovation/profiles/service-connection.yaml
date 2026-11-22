@@ -1,0 +1,10 @@
+type: service-connection
+means: A gas, water, waste or electrical connection to a fitted item
+rows:
+  - {step: connect-and-test, generic: bring-into-being, applies_when: always, provenance: renovation pack 0.1.0, last_triggered: null}
+  - {step: in-service, generic: use, applies_when: always, provenance: renovation pack 0.1.0, last_triggered: null}
+  - {step: alter, generic: change, applies_when: always, provenance: renovation pack 0.1.0, last_triggered: null}
+  - {step: disconnect-and-cap, generic: end, applies_when: always, provenance: renovation pack 0.1.0, last_triggered: null}
+  - {step: supply-off, generic: empty, applies_when: always, provenance: renovation pack 0.1.0, last_triggered: null}
+  - {step: fails-test-or-trips, generic: failed, applies_when: always, provenance: renovation pack 0.1.0, last_triggered: null}
+  - {step: work-by-unregistered-person, generic: denied, applies_when: always, provenance: renovation pack 0.1.0, last_triggered: null}

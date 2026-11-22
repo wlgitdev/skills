@@ -1,0 +1,12 @@
+type: reference
+means: Shared data stakeholders look up but don't own, such as a list of countries or a price table
+rows:
+  - {step: seed-or-import, generic: bring-into-being, applies_when: always, provenance: core lifecycle, last_triggered: null}
+  - {step: list, generic: use, applies_when: always, provenance: software pack 0.1.0, last_triggered: null}
+  - {step: view, generic: use, applies_when: always, provenance: software pack 0.1.0, last_triggered: null}
+  - {step: admin-update, generic: change, applies_when: always, provenance: core lifecycle, last_triggered: null}
+  - {step: migrate-on-shape-change, generic: change, applies_when: {shape_changes: true}, provenance: software pack 0.1.0, last_triggered: null}
+  - {step: retire-entry, generic: end, applies_when: always, provenance: core lifecycle, last_triggered: null}
+  - {step: empty-state, generic: empty, applies_when: always, provenance: software pack 0.1.0, last_triggered: null}
+  - {step: error-state, generic: failed, applies_when: always, provenance: software pack 0.1.0, last_triggered: null}
+  - {step: permission-state, generic: denied, applies_when: always, provenance: software pack 0.1.0, last_triggered: null}

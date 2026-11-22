@@ -1,0 +1,6 @@
+stage: S1
+author: project-manager
+nodes:
+  - {id: P-0, name: Notes service, parent: null, cites: [N-1, N-2]}
+  - {id: P-1, name: Note, parent: P-0, type: owned-record, cites: [N-1]}
+  - {id: P-2, name: Topic tag, parent: P-0, type: link, cites: [N-2]}

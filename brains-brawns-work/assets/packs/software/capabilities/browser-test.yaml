@@ -1,0 +1,9 @@
+id: browser-test
+summary: Drives the product's web pages headless, as a stakeholder would.
+operations:
+  - {name: run, does: "Run scripted end-to-end tests in a headless browser"}
+  - {name: trace, does: "Keep a trace, screenshots and console log for each failure"}
+quality: [reliability, repeatability]
+conformance:
+  - {id: BT1, operation: run, given: A test that clicks a button and checks the result, expect: "Passes headless, with no screen or prompts"}
+  - {id: BT2, operation: trace, given: A failing test, expect: A trace and screenshot linked to the failure}

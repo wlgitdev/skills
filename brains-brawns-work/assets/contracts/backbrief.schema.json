@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/backbrief.schema.json",
+  "title": "Backbrief",
+  "description": "The Technician's restatement of the package before acting (D20). A mismatch fails closed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package",
+    "holder",
+    "intent",
+    "steps",
+    "cells",
+    "result"
+  ],
+  "properties": {
+    "package": {
+      "type": "string",
+      "minLength": 1
+    },
+    "holder": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "cells": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "match",
+        "mismatch"
+      ]
+    },
+    "mismatch": {
+      "type": "string",
+      "enum": [
+        "input",
+        "method"
+      ],
+      "description": "input → D19; method → D14."
+    }
+  }
+}

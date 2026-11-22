@@ -1,0 +1,12 @@
+id: X-2
+trigger: cell-omission
+raised_by: estimator
+item: null
+decision_needed: Can tags skip handling a deleted note, since notes are archived and never deleted?
+what_happened: The link profile expands an end-of-either-side cell for tags.
+station: Plan
+options: [Leave it out, Keep it]
+evidence: plans/S1/cells.json
+posted_by: Estimator, expand.py
+raised_at: 2026-10-03
+cells: [P-2/end-of-either-side/web]

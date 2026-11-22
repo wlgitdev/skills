@@ -1,0 +1,7 @@
+stage: S0
+author: project-manager
+nodes:
+  - {id: S-0, name: Scaffolds, parent: null, cites: [N-1]}
+  - {id: S-1, name: UI kit, parent: S-0, type: ui-component, cites: [N-1]}
+  - {id: S-2, name: Install, parent: S-0, type: deployable, channels: [host], cites: [N-1]}
+  - {id: S-3, name: CI, parent: S-0, type: pipeline, channels: [repo], cites: [N-1]}

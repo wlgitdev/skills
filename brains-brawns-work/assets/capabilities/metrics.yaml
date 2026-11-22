@@ -1,0 +1,11 @@
+id: metrics
+summary: Stores the line's events, computes its metrics and publishes the report.
+operations:
+  - {name: record, does: "Store an event (move, finding, run) with its time"}
+  - {name: compute, does: "Compute the line's metrics for a stage"}
+  - {name: publish, does: Publish the stage report data where the Sponsor reads it}
+quality: [accuracy]
+conformance:
+  - {id: ME1, operation: compute, given: The fixture registers in scripts/tests/fixtures, expect: The same numbers scripts/meter.py gives}
+  - {id: ME2, operation: record, given: An event recorded twice, expect: Counted once}
+  - {id: ME3, operation: publish, given: A published report, expect: Never changed after; corrections are dated lines under it}

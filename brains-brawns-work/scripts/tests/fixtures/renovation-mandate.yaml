@@ -1,0 +1,19 @@
+id: M-R1
+title: Kitchen refit at 12 Elm Road
+sponsor: The householder
+background: Replace a 1990s kitchen; the gas hob stays on gas, the oven moves to electric.
+objectives:
+  - A working kitchen, signed off by building control, within six weeks
+  - Every item and connection documented and certified in the handover pack
+scope:
+  in: [units, worktops, sink, appliances, plumbing, electrics, gas hob]
+  out: [flooring, decorating]
+tolerances:
+  time: Stage end +3 days
+  cost: Stage budget +10%
+  quality: 0 repeated escapes
+  scope: 0 unexcepted cells
+  risk: No day without water or a working toilet
+  benefit: None set
+stage_budget: {cost: {amount: 18000, unit: GBP}, days: 42}
+signed: {by: The householder, date: 2026-11-01}

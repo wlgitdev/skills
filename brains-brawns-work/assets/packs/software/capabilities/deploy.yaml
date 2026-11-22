@@ -1,0 +1,11 @@
+id: deploy
+summary: Puts a built product on a named environment and confirms it is serving.
+operations:
+  - {name: deploy, does: "Deploy a build to a named environment (test, live)"}
+  - {name: health, does: "Confirm the deployed build is serving, and which version"}
+  - {name: rollback, does: Return an environment to its previous build}
+quality: [reliability, recoverability]
+conformance:
+  - {id: DE1, operation: deploy, given: A build deployed to test, expect: Health reports that build's version}
+  - {id: DE2, operation: rollback, given: A rollback after a deploy, expect: Health reports the previous version}
+  - {id: DE3, operation: deploy, given: A deploy that fails health, expect: "Reported failed, and the previous build still serving"}

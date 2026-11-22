@@ -1,0 +1,9 @@
+id: terminal-test
+summary: Drives the product's terminal UI headless, as a stakeholder would.
+operations:
+  - {name: run, does: "Run scripted end-to-end sessions in a virtual terminal, sending keys and reading the screen"}
+  - {name: trace, does: "Keep the session's input, a capture of the final screen and the output for each failure"}
+quality: [reliability, repeatability]
+conformance:
+  - {id: TT1, operation: run, given: A session that picks a menu item and checks the screen, expect: "Passes headless, with no real terminal or prompts"}
+  - {id: TT2, operation: trace, given: A failing session, expect: "Its input, final screen capture and output, linked to the failure"}

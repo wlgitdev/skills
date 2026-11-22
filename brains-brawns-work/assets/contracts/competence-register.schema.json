@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/competence-register.schema.json",
+  "title": "Competence register",
+  "description": "registers/competence.yaml: who holds each role on a project, the evidence that they meet its bar, and the project's communication plan: how each holder reads and where to reach them. Kept by the Process Owner (D6); read by the Scheduler (D30) and the PMO Analyst (D36).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "holders"
+  ],
+  "properties": {
+    "holders": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/holder"
+      }
+    }
+  },
+  "$defs": {
+    "holder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "reads",
+        "channel",
+        "roles"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "The holder's handle on this project, as findings and messages name them. Never personal details."
+        },
+        "kind": {
+          "enum": [
+            "person",
+            "agent"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "description": "An agent's model. Required for an agent."
+        },
+        "family": {
+          "type": "string",
+          "minLength": 1,
+          "description": "An agent's model family, which the independence rules compare. Required for an agent."
+        },
+        "reads": {
+          "enum": [
+            "plain",
+            "line"
+          ],
+          "description": "plain: messages in plain words, with the line's names only in brackets. line: the line's own names. A person reads plain unless they choose line; an agent reads line."
+        },
+        "channel": {
+          "enum": [
+            "chat",
+            "tracker-comment",
+            "pull-request",
+            "other"
+          ],
+          "description": "Where messages to this holder go. other needs channel_name."
+        },
+        "channel_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The channel by name, when channel is other (for example, email or a team chat room)."
+        },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/held_role"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "agent"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "model",
+              "family"
+            ],
+            "properties": {
+              "roles": {
+                "items": {
+                  "required": [
+                    "eval"
+                  ]
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "roles": {
+                "items": {
+                  "required": [
+                    "evidence"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "channel": {
+                "const": "other"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "channel_name"
+            ]
+          }
+        }
+      ]
+    },
+    "held_role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "checked"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A role id from line.yaml."
+        },
+        "checked": {
+          "type": "string",
+          "format": "date",
+          "description": "When the holder was last checked against the role's bar."
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A person's evidence, as the bar names it: a qualification, experience or track record. Required for a person."
+        },
+        "eval": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pass_rate",
+            "seeds"
+          ],
+          "description": "An agent's run of the pack's eval suite for the role. Required for an agent.",
+          "properties": {
+            "pass_rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "seeds": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The fixed seed set the suite ran with."
+            }
+          }
+        }
+      }
+    }
+  }
+}

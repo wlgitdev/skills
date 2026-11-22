@@ -1,0 +1,7 @@
+project: elm-road-kitchen
+pack: {name: renovation, version: 0.1.0}
+pins: {core: 0.1.0, pack: 0.1.0, bars: 0.1.0, bindings: 0.1.0}
+facts: {replacing_existing: false}
+channels: [on-site, handover-pack]
+stakeholders: [householder, building control]
+data_classes: [householder contact details, property access arrangements]

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/readiness.schema.json",
+  "title": "Readiness",
+  "description": "A Definition of Ready result for one package (D15), or an environment readiness result for the pack's points (D5).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "subject",
+    "kind",
+    "points",
+    "result",
+    "checked_by",
+    "date"
+  ],
+  "properties": {
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "package",
+        "environment"
+      ]
+    },
+    "points": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "point",
+          "passed",
+          "evidence"
+        ],
+        "properties": {
+          "point": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "ready",
+        "not-ready"
+      ]
+    },
+    "checked_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

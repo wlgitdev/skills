@@ -1,0 +1,15 @@
+id: model-routing
+summary: Needed only where a holder is an agent. Chooses which model serves a run, by tier and family, within a budget, and logs the spend.
+operations:
+  - {name: tiers, does: Name at least two capability tiers and the models in each}
+  - {name: families, does: Offer at least two model families}
+  - {name: route, does: "Serve a run from a named tier and, where asked, a family different from a named one"}
+  - {name: fallback, does: "Move to a named fallback when a model is unavailable, and record that it did"}
+  - {name: budget, does: Refuse a run whose projected spend passes its budget}
+  - {name: spend-log, does: "Record model, tokens and cost per run"}
+quality: [cost-control, portability]
+conformance:
+  - {id: MR1, operation: route, given: A run that must differ in family from family A, expect: "Served by a family other than A, or refused"}
+  - {id: MR2, operation: fallback, given: The primary model unavailable, expect: Served by the fallback and the fallback recorded}
+  - {id: MR3, operation: budget, given: A run projected over budget, expect: Refused before it starts}
+  - {id: MR4, operation: spend-log, given: Any run, expect: "A log row with model, family, tokens and cost"}

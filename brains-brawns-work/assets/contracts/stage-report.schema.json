@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/stage-report.schema.json",
+  "title": "Stage report",
+  "description": "Data (D16) and recommendation (D17) for the Sponsor's go/kill (D18).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stage",
+    "metrics",
+    "tolerance_used",
+    "exceptions",
+    "recommendation"
+  ],
+  "properties": {
+    "stage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "first_pass_yield",
+        "containment",
+        "qualifier_mix",
+        "cause_mix",
+        "escapes_per_accepted_item",
+        "cell_coverage",
+        "holder_miss_rate"
+      ],
+      "properties": {
+        "first_pass_yield": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "containment": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "qualifier_mix": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "cause_mix": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "escapes_per_accepted_item": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cell_coverage": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "holder_miss_rate": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "per_capability": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "findings",
+              "hours"
+            ],
+            "properties": {
+              "findings": {
+                "type": "integer"
+              },
+              "hours": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "tolerance_used": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time",
+        "cost",
+        "quality",
+        "scope",
+        "risk",
+        "benefit"
+      ],
+      "properties": {
+        "time": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cost": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quality": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk": {
+          "type": "string",
+          "minLength": 1
+        },
+        "benefit": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "recommendation": {
+      "type": "string",
+      "enum": [
+        "go",
+        "kill",
+        "exception"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pin_upgrades": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "next_stage": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

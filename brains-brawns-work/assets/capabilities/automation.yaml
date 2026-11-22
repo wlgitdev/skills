@@ -1,0 +1,13 @@
+id: automation
+summary: Runs the line's brawn duties on a schedule or an event, safely more than once.
+operations:
+  - {name: poll, does: "Run a flow on a schedule, comparing what is with what should be"}
+  - {name: webhook, does: Run a flow when an event arrives}
+  - {name: retry, does: "Retry a failed step with back-off, a set number of times"}
+  - {name: move, does: Make a status move that has no effect if repeated}
+quality: [reliability]
+conformance:
+  - {id: AU1, operation: poll, given: The same state polled twice, expect: The second poll changes nothing}
+  - {id: AU2, operation: move, given: "A move whose evidence can't be read", expect: Nothing moves; an exception is raised}
+  - {id: AU3, operation: webhook, given: An event delivered twice, expect: One move}
+  - {id: AU4, operation: retry, given: A step failing three times, expect: Retries stop and an exception is raised}

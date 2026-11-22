@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/binding.schema.json",
+  "title": "Stack file",
+  "description": "Capability → product bindings, held outside the skill in stack.yaml and owned by whoever runs the line (D5, D35).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "bindings"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability",
+          "product",
+          "version",
+          "adapter",
+          "adr",
+          "ring",
+          "conformance",
+          "last_review"
+        ],
+        "properties": {
+          "capability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "product": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "adapter": {
+            "type": "string",
+            "minLength": 1
+          },
+          "adr": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ring": {
+            "type": "string",
+            "enum": [
+              "adopt",
+              "trial",
+              "assess",
+              "hold"
+            ]
+          },
+          "conformance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "date",
+              "run"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "passed",
+                  "failed",
+                  "not-run"
+                ]
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "run": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "last_review": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+type: deployable
+means: A release an operator installs and runs on a host, such as a compose stack or a container image set
+rows:
+  - {step: install, generic: bring-into-being, applies_when: always, channels: [host], provenance: "software pack 0.2.0 (Twelve-Factor build, release, run)", last_triggered: null}
+  - {step: health, generic: use, applies_when: always, channels: [host], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: upgrade-keeps-data, generic: change, applies_when: always, channels: [host], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: rollback, generic: change, applies_when: always, channels: [host], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: uninstall, generic: end, applies_when: always, channels: [host], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: first-run, generic: empty, applies_when: always, channels: [host], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: failed-upgrade-keeps-serving, generic: failed, applies_when: always, channels: [host], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: backup-restore, generic: failed, applies_when: always, channels: [host], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: refuses-missing-config, generic: denied, applies_when: always, channels: [host], provenance: software pack 0.2.0 (Twelve-Factor config), last_triggered: null}

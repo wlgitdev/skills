@@ -1,0 +1,6 @@
+stage: S1
+author: project-manager
+nodes:
+  - {id: K-0, name: Cooking area, parent: null, cites: [N-1, N-2]}
+  - {id: K-1, name: Gas hob, parent: K-0, type: fitted-item, cites: [N-1]}
+  - {id: K-2, name: Hob gas supply, parent: K-0, type: service-connection, channels: [on-site], cites: [N-2]}

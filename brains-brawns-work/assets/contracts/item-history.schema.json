@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/item-history.schema.json",
+  "title": "Item history",
+  "description": "An export of the stage's items from the work tracker: where each went and whether it was accepted. scripts/meter.py reads it (D16).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stage",
+    "items"
+  ],
+  "properties": {
+    "stage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "status",
+          "entered"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entered": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "Plan",
+                "Do",
+                "Check",
+                "Try",
+                "Accept"
+              ]
+            },
+            "description": "Stations the item entered, first time each."
+          }
+        }
+      }
+    }
+  }
+}

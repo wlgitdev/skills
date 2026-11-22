@@ -1,0 +1,79 @@
+# The software pack. Self-contained: it names public standards only. A
+# project can swap in its own review skills or checklists through its
+# project profile's `authorities` and `standards`.
+name: software
+version: 0.5.0
+summary: Software products reached through web pages, a terminal, an API or MCP tools, built on standard scaffolds (UI kit, deployable, pipeline).
+
+product_types:
+  - {id: owned-record, profile: profiles/owned-record.yaml}
+  - {id: reference, profile: profiles/reference.yaml}
+  - {id: append-only-log, profile: profiles/append-only-log.yaml}
+  - {id: link, profile: profiles/link.yaml}
+  # Scaffolds: every software project has one built product of each (readiness point 5).
+  - {id: ui-component, profile: profiles/ui-component.yaml}
+  - {id: deployable, profile: profiles/deployable.yaml}
+  - {id: pipeline, profile: profiles/pipeline.yaml}
+
+# host: an operator on the machine that runs it. repo: a developer changing the code.
+# terminal: a person using a text UI (prompts, menus, live progress) in a terminal.
+channels: [web, terminal, api, mcp, host, repo]
+
+# Inspection points every package carries at D22, on top of its own done means.
+gates:
+  - {text: "The build's checks, as the repo's AGENTS.md lists them", point: hold, by: code}
+  - {text: "Each product's golden path, end to end through its channel (web → browser, terminal → a scripted session driving input and reading output, api → requests, mcp → tool calls): one journey per product, not one per cell", point: hold, by: code}
+  - {text: "Every other cell is covered at the cheapest level that can fail for it: a static check (type, lint, contract), a small test, or the scaffold's own tests. A cell adds no test when a scaffold test or a static check already fails for it", point: hold, by: code}
+  - {text: "Captures of every changed screen (browser screenshots, terminal captures) at the sizes, terminal widths and colour schemes AGENTS.md names", point: review, by: code}
+  - {text: "Code review against the repo's AGENTS.md rules and the project profile's `standards.code` (default: the team's code-review checklist)", point: hold, by: both}
+  - {text: "Every changed web screen reviewed against WCAG 2.2 AA, and every changed terminal screen against the Command Line Interface Guidelines (clig.dev) and the NO_COLOR convention; both against Nielsen's ten usability heuristics", point: hold, by: both}
+
+# I10 for software: which work earns a test, and where. Sources: Fowler's
+# Test Pyramid; Google's change-detector tests, coverage best practices and
+# the Beyoncé rule; Kent C. Dodds' testing trophy; DORA test automation.
+inspection_policy:
+  - "Scaffolds (ui-component, deployable, pipeline) are tested thoroughly, once, at their own level; products built on them never re-prove scaffold behaviour"
+  - "A product gets its golden path end to end, plus small tests for rules it computes itself; acceptance criteria are checked at D23 and D26, not each made a spec. One exception: access across users keeps one end-to-end check per product"
+  - "One behaviour, one level: a bug found high adds a test low, and the high test isn't grown"
+  - "No change-detector tests: a test fails for wrong behaviour, never for changed implementation, config wording or a design round"
+  - "A matrix dimension (theme, viewport, browser, terminal width) applies only to tests whose outcome depends on it"
+  - "CI feedback stays under 10 minutes; a breach raises an exception (D31) and a prune"
+
+# Role bars: the core's EQF levels map to SFIA levels of responsibility
+# roughly as EQF n ≈ SFIA n-1 (check against sfia-online.org).
+level_framework: SFIA 9
+
+# Must-be prompts for software, on top of the core Kano prompts.
+oracle_prompts:
+  - Can a user undo what they just did?
+  - When a record's shape changes, are the records that already exist migrated?
+  - Does it handle personal data as the pack's data classes and the law require (consent, retention, export, deletion)?
+  - Can it be used with a keyboard and a screen reader (WCAG 2.2 AA)?
+  - In a terminal, does it still work with NO_COLOR set, with output redirected (no TTY), and at the narrowest width AGENTS.md names?
+
+# Environment readiness. D5 records each point in a readiness result.
+environment_readiness:
+  - {point: 1, means: "AGENTS.md lists the checks that define passing, browser tests included, each runnable from a shell with no screen or prompts"}
+  - {point: 2, means: They pass on main now}
+  - {point: 3, means: CI runs them on every change}
+  - {point: 4, means: "A repo with screens: AGENTS.md says how to start the app and capture any screen headless (a browser screenshot, or a terminal capture from a virtual terminal), and names the sizes, terminal widths and colour schemes screens are checked at"}
+  - {point: 5, means: "The baseline holds one product of each scaffold type (ui-component, deployable, pipeline) with its bring-into-being cell built. A prerequisite: no stage starts without it"}
+
+# The Solution Architect's authorities at D14, per channel. A project's
+# profile may name its own instead (for example, its team's review skills).
+authorities:
+  - {channel: web, design: "The project's design system, or a documented UI pattern library", review: "WCAG 2.2 AA and Nielsen's ten usability heuristics"}
+  - {channel: terminal, design: "The Command Line Interface Guidelines (clig.dev), the NO_COLOR convention (no-color.org), and the project's terminal UI library conventions", review: "clig.dev, NO_COLOR and Nielsen's ten usability heuristics, checked on terminal captures"}
+  - {channel: api, design: "An API style guide the project names (e.g. Google AIP, Microsoft REST API Guidelines, Zalando RESTful API Guidelines)", review: "That style guide, enforced by an OpenAPI linter"}
+  - {channel: mcp, design: The Model Context Protocol specification, review: "The MCP specification, plus a review of each tool's input boundaries"}
+  - {channel: host, design: "The Twelve-Factor App, and the project's install documentation", review: "An install, upgrade, rollback and restore on a clean host, following only the documentation"}
+  - {channel: repo, design: "The repo's AGENTS.md checks", review: "The pipeline runs on every change; a deliberately broken change goes red, by name"}
+
+data_classes: [account identifiers, user-entered content, usage logs]
+
+# The facts this pack's profile rows test, each as the plain question
+# the Sponsor answers when signing the project profile (D4).
+facts:
+  - {id: shape_changes, question: "Will the way records are stored change once people are using it?"}
+  - {id: has_children, question: "Do some records belong to other records?"}
+  - {id: has_retention, question: "Must old log entries be deleted after a set time?"}

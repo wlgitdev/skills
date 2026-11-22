@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/escape.schema.json",
+  "title": "Escape",
+  "description": "A finding from use (D27, D28). Cell exists → rework at the origin; no cell → a Plan, Missing escape that goes to the next PBS (D10).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "item",
+    "summary",
+    "evidence",
+    "found_at",
+    "cell",
+    "classification",
+    "origin",
+    "should_catch",
+    "qualifier",
+    "cause_class",
+    "holder",
+    "report",
+    "route"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "item": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "Plan",
+        "Do",
+        "Check",
+        "Try",
+        "Accept",
+        "Line",
+        "In use"
+      ]
+    },
+    "should_catch": {
+      "type": "string",
+      "enum": [
+        "Plan",
+        "Do",
+        "Check",
+        "Try",
+        "Accept",
+        "Line",
+        "In use"
+      ]
+    },
+    "found_at": {
+      "const": "In use"
+    },
+    "qualifier": {
+      "type": "string",
+      "enum": [
+        "Missing",
+        "Incorrect",
+        "Extraneous"
+      ]
+    },
+    "cause_class": {
+      "type": "string",
+      "enum": [
+        "competence",
+        "method",
+        "tooling",
+        "input",
+        "measurement",
+        "environment"
+      ]
+    },
+    "cell": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "check": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "holder": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "const": "escape"
+    },
+    "judgement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis",
+        "reason"
+      ],
+      "properties": {
+        "basis": {
+          "type": "string",
+          "enum": [
+            "must-be",
+            "hiccupps",
+            "new-scope",
+            "undecided"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "candidate_profile_row": {
+      "type": "string",
+      "minLength": 1
+    },
+    "report": {
+      "type": "string",
+      "minLength": 1
+    },
+    "route": {
+      "type": "string",
+      "enum": [
+        "rework",
+        "next-pbs"
+      ]
+    }
+  }
+}

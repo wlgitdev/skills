@@ -1,0 +1,12 @@
+id: WP-2
+product: P-2
+cells: [P-2/create-link/web, P-2/view-from-each-end/web, P-2/remove-link/web, P-2/empty-state/web, P-2/error-state/web, P-2/permission-state/web]
+intent: A writer can tag a note with a topic and see a topic's notes.
+inputs: [plans/S1/P-2.yaml]
+decisions: [A note has at most 5 topics]
+done_means:
+  - {id: DM1, text: Every listed cell has a passing end-to-end test, point: hold, by: code}
+out_of_scope: [Renaming topics]
+projected_cost: {amount: 80000, unit: tokens}
+needs:
+  - {capability: build, usage: build and run checks per change}

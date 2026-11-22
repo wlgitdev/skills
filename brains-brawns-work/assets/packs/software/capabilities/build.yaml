@@ -1,0 +1,9 @@
+id: build
+summary: Builds the product from source and runs the repo's own checks.
+operations:
+  - {name: build, does: Build the product from a commit with no person or prompt}
+  - {name: checks, does: "Run the checks AGENTS.md lists and report each"}
+quality: [repeatability, speed]
+conformance:
+  - {id: BU1, operation: build, given: The same commit twice, expect: The same artefacts and check results}
+  - {id: BU2, operation: checks, given: A commit that breaks one check, expect: "That check fails, by name"}

@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/exception.schema.json",
+  "title": "Exception",
+  "description": "The one message the Sponsor gets (D31), and its answer (D32). A cell omission is an exception too: only an approved, Sponsor-signed one removes cells.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "trigger",
+    "raised_by",
+    "decision_needed",
+    "what_happened",
+    "station",
+    "options",
+    "evidence",
+    "posted_by",
+    "raised_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trigger": {
+      "type": "string",
+      "enum": [
+        "tolerance-breach",
+        "repeat-escape",
+        "tooling-or-environment",
+        "unexplained-status",
+        "brawn-failed-closed-twice",
+        "holder-below-bar",
+        "red-card",
+        "cell-omission",
+        "decision"
+      ]
+    },
+    "raised_by": {
+      "type": "string",
+      "enum": [
+        "sponsor",
+        "process-owner",
+        "business-analyst",
+        "project-manager",
+        "solution-architect",
+        "qa-reviewer",
+        "acceptance-tester",
+        "platform-engineer",
+        "estimator",
+        "work-planner",
+        "technician",
+        "qc-inspector",
+        "qc-analyst",
+        "configuration-librarian",
+        "scheduler",
+        "pmo-analyst"
+      ]
+    },
+    "item": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "decision_needed": {
+      "type": "string",
+      "pattern": "\\?$"
+    },
+    "what_happened": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station": {
+      "type": "string",
+      "enum": [
+        "Plan",
+        "Do",
+        "Check",
+        "Try",
+        "Accept",
+        "Line",
+        "In use"
+      ]
+    },
+    "cause_class": {
+      "type": "string",
+      "enum": [
+        "competence",
+        "method",
+        "tooling",
+        "input",
+        "measurement",
+        "environment"
+      ]
+    },
+    "repeat": {
+      "type": "boolean"
+    },
+    "options": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "The raiser's recommendation first."
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "posted_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "raised_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "resends": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "by",
+        "date"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "refused",
+            "other"
+          ]
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1
+        },
+        "by": {
+          "const": "sponsor"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+id: render
+summary: Turns policies into generated documents and maps, the same way every time.
+operations:
+  - {name: render, does: Produce documents from a policy file}
+  - {name: check, does: Fail when a generated document differs from what the policies give}
+quality: [determinism]
+conformance:
+  - {id: RE1, operation: render, given: The same policies twice, expect: Byte-identical output}
+  - {id: RE2, operation: check, given: A generated document edited by hand, expect: "Fails, naming the document"}

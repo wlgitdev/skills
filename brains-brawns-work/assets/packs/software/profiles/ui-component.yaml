@@ -1,0 +1,13 @@
+type: ui-component
+means: A design-system component or pattern that screens compose, such as a list layout, a form or a button on a web page, or a progress table, menu or prompt in a terminal
+rows:
+  - {step: story-per-state, generic: bring-into-being, applies_when: always, channels: [web], provenance: software pack 0.2.0 (Storybook component story format), last_triggered: null}
+  - {step: capture-per-state, generic: bring-into-being, applies_when: always, channels: [terminal], provenance: software pack 0.4.0 (each state rendered alone and captured), last_triggered: null}
+  - {step: composed-by-a-page, generic: use, applies_when: always, channels: [web, terminal], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: accessible, generic: use, applies_when: always, channels: [web], provenance: software pack 0.2.0 (WCAG 2.2 AA), last_triggered: null}
+  - {step: plain-output, generic: use, applies_when: always, channels: [terminal], provenance: "software pack 0.4.0 (clig.dev; NO_COLOR): readable with NO_COLOR set, without a TTY and at the narrowest width", last_triggered: null}
+  - {step: visual-check-updated, generic: change, applies_when: always, channels: [web, terminal], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: deprecate-then-remove, generic: end, applies_when: always, channels: [web, terminal], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: empty-state, generic: empty, applies_when: always, channels: [web, terminal], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: error-state, generic: failed, applies_when: always, channels: [web, terminal], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: disabled-state, generic: denied, applies_when: always, channels: [web, terminal], provenance: software pack 0.2.0, last_triggered: null}

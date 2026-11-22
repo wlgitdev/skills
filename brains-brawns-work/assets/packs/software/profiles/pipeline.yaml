@@ -1,0 +1,11 @@
+type: pipeline
+means: The automation that checks every change to a repo and releases from its main line
+rows:
+  - {step: run-checks, generic: bring-into-being, applies_when: always, channels: [repo], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: report-on-change, generic: use, applies_when: always, channels: [repo], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: release, generic: use, applies_when: always, channels: [repo], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: re-run, generic: change, applies_when: always, channels: [repo], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: retire-after-replacement-passes, generic: end, applies_when: always, channels: [repo], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: no-checks-fails-closed, generic: empty, applies_when: always, channels: [repo], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: red-main-stops-work, generic: failed, applies_when: always, channels: [repo], provenance: software pack 0.2.0, last_triggered: null}
+  - {step: untrusted-change-no-secrets, generic: denied, applies_when: always, channels: [repo], provenance: software pack 0.2.0, last_triggered: null}

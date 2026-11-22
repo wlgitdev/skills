@@ -1,0 +1,10 @@
+id: eval-harness
+summary: Runs a role's competency eval suite against a candidate agent holder with fixed seeds. People show their evidence instead (D6).
+operations:
+  - {name: run, does: "Run N samples from a suite's fixed seed set against a holder"}
+  - {name: score, does: "Score each sample by the suite's checks and give the pass rate"}
+quality: [repeatability]
+conformance:
+  - {id: EH1, operation: run, given: The same holder and seeds twice, expect: "Pass rates within the suite's stated tolerance"}
+  - {id: EH2, operation: score, given: A sample whose checks fail, expect: "Counted as a fail, never skipped"}
+  - {id: EH3, operation: run, given: A suite with no seeds, expect: Refused (fails closed)}

@@ -1,0 +1,16 @@
+id: work-tracker
+summary: Holds items, their statuses and fields, and the comments people and agents leave on them.
+operations:
+  - {name: items, does: "Create, read and close items, with a parent and children"}
+  - {name: statuses, does: "Set an item's status from the line's list only"}
+  - {name: fields, does: "Set and read named fields (origin, cause, holder, flags)"}
+  - {name: comments, does: Add and read comments with their author}
+  - {name: intake-form, does: Let a stakeholder report something without an account on the line}
+  - {name: views, does: "Saved filters, such as the Sponsor's exception view"}
+quality: [availability, auditability]
+conformance:
+  - {id: WT1, operation: statuses, given: A status not in line.yaml, expect: "Refused, or flagged by D29's next poll"}
+  - {id: WT2, operation: fields, given: A field set then read back, expect: "The same value, with who set it and when"}
+  - {id: WT3, operation: intake-form, given: A report submitted with no account, expect: An item exists with the report text and a contact}
+  - {id: WT4, operation: views, given: An item with the exception flag on, expect: "It appears in the Sponsor's view and nowhere it can be picked"}
+  - {id: WT5, operation: comments, given: Any change to an item, expect: "The change and its author are in the item's history"}

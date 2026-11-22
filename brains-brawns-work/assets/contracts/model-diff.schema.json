@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/model-diff.schema.json",
+  "title": "Model diff",
+  "description": "The QC Inspector's diff of the author's and the blind reviewer's PBS (D12).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "author_pbs",
+    "reviewer_pbs",
+    "traced_pairs",
+    "author_only",
+    "reviewer_only",
+    "uncited",
+    "result"
+  ],
+  "properties": {
+    "author_pbs": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer_pbs": {
+      "type": "string",
+      "minLength": 1
+    },
+    "traced_pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "need",
+          "author",
+          "reviewer",
+          "differences"
+        ],
+        "properties": {
+          "need": {
+            "type": "string",
+            "pattern": "^N-[0-9]+$"
+          },
+          "author": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reviewer": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "differences": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "author_only": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^N-[0-9]+$"
+      }
+    },
+    "reviewer_only": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^N-[0-9]+$"
+      }
+    },
+    "uncited": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "resolved",
+        "gaps"
+      ]
+    }
+  }
+}

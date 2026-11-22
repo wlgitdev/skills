@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/work-package.schema.json",
+  "title": "Work package",
+  "description": "Everything a Technician needs, with every decision made (D19). The Technician reads nothing else.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "product",
+    "cells",
+    "intent",
+    "inputs",
+    "decisions",
+    "done_means",
+    "out_of_scope",
+    "projected_cost",
+    "needs"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cells": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "method": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "done_means": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "point",
+          "by"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "point": {
+            "enum": [
+              "hold",
+              "witness",
+              "review"
+            ],
+            "description": "hold: work stops until signed; witness: a named person may watch, given notice; review: records only (Inspection and Test Plan point types)."
+          },
+          "by": {
+            "enum": [
+              "code",
+              "person",
+              "both"
+            ]
+          },
+          "method": {
+            "type": "string",
+            "description": "How to carry it out: a command, a measurement, a procedure."
+          }
+        }
+      }
+    },
+    "out_of_scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "projected_cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "unit"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The mandate's cost unit: GBP, hours, tokens or any other."
+        }
+      }
+    },
+    "needs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "capability",
+          "usage"
+        ],
+        "properties": {
+          "capability": {
+            "type": "string",
+            "minLength": 1
+          },
+          "usage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quality": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "when": {
+            "const": "agent",
+            "description": "Needed only where the holder is an agent."
+          }
+        }
+      }
+    }
+  }
+}

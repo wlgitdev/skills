@@ -1,0 +1,12 @@
+type: link
+means: A relationship between two other products, such as a tag on a note or a member of a team
+not_applicable:
+  change: "A link is removed and made again, never edited"
+rows:
+  - {step: create-link, generic: bring-into-being, applies_when: always, provenance: core lifecycle, last_triggered: null}
+  - {step: view-from-each-end, generic: use, applies_when: always, provenance: core lifecycle, last_triggered: null}
+  - {step: remove-link, generic: end, applies_when: always, provenance: core lifecycle, last_triggered: null}
+  - {step: end-of-either-side, generic: end, applies_when: always, provenance: software pack 0.1.0, last_triggered: null}
+  - {step: empty-state, generic: empty, applies_when: always, provenance: software pack 0.1.0, last_triggered: null}
+  - {step: error-state, generic: failed, applies_when: always, provenance: software pack 0.1.0, last_triggered: null}
+  - {step: permission-state, generic: denied, applies_when: always, provenance: software pack 0.1.0, last_triggered: null}

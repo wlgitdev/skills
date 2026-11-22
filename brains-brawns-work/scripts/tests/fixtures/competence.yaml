@@ -1,0 +1,31 @@
+holders:
+  - id: owner
+    kind: person
+    reads: plain
+    channel: chat
+    roles:
+      - {role: sponsor, checked: 2026-11-02, evidence: Runs the business and owns its budget}
+      - {role: process-owner, checked: 2026-11-02, evidence: Has run the shop's ordering for six years}
+  - id: reviewer-a
+    kind: agent
+    model: model-large
+    family: family-b
+    reads: line
+    channel: pull-request
+    roles:
+      - {role: qa-reviewer, checked: 2026-11-02, eval: {pass_rate: 0.95, seeds: seeds-2026-10}}
+  - id: technician-a
+    kind: agent
+    model: model-small
+    family: family-a
+    reads: line
+    channel: tracker-comment
+    roles:
+      - {role: technician, checked: 2026-11-02, eval: {pass_rate: 0.92, seeds: seeds-2026-10}}
+  - id: tester
+    kind: person
+    reads: line
+    channel: other
+    channel_name: email
+    roles:
+      - {role: acceptance-tester, checked: 2026-11-02, evidence: Five years testing ordering systems}

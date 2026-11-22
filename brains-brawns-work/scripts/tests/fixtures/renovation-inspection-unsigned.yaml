@@ -1,0 +1,6 @@
+package: WP-K2
+points:
+  - {check: DM1, point: hold, by: person, result: pass, evidence: tightness-test-reading.jpg, signed_by: J. Patel (Gas Safe 123456), date: 2026-11-20}
+  - {check: DM2, point: hold, by: person, result: pass, evidence: gas-safety-certificate.pdf, date: 2026-11-20}
+  - {check: DM3, point: witness, by: person, result: pass, evidence: site-diary-2026-11-20.md, notice_given: true, date: 2026-11-20}
+  - {check: DM4, point: review, by: person, result: pass, evidence: handover-pack/gas.pdf, date: 2026-11-21}

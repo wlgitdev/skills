@@ -1,0 +1,15 @@
+id: WP-K2
+product: K-2
+cells: [K-2/connect-and-test/on-site, K-2/fails-test-or-trips/on-site, K-2/work-by-unregistered-person/on-site]
+intent: The hob gets a safe, certified gas supply the household can isolate.
+inputs: [plans/S1/K-2.yaml]
+decisions: [15 mm copper from the existing meter run; an isolation valve in the cabinet left of the hob]
+done_means:
+  - {id: DM1, text: Gas tightness test passed, point: hold, by: person}
+  - {id: DM2, text: Hob commissioned and Gas Safe certificate issued, point: hold, by: person}
+  - {id: DM3, text: Isolation valve shown to the householder, point: witness, by: person}
+  - {id: DM4, text: Certificate filed in the handover pack, point: review, by: person}
+out_of_scope: [Moving the gas meter]
+projected_cost: {amount: 6, unit: hours}
+needs:
+  - {capability: record-store, usage: store the certificate and test readings}

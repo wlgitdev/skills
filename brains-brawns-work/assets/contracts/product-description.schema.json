@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/product-description.schema.json",
+  "title": "Product description",
+  "description": "What one product is and how its quality is judged (PRINCE2 product description). Written at D14.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "product",
+    "purpose",
+    "composition",
+    "derivation",
+    "quality_criteria",
+    "quality_method"
+  ],
+  "properties": {
+    "product": {
+      "type": "string",
+      "minLength": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "composition": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "derivation": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "format": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quality_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "point",
+          "by"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "point": {
+            "enum": [
+              "hold",
+              "witness",
+              "review"
+            ],
+            "description": "hold: work stops until signed; witness: a named person may watch, given notice; review: records only (Inspection and Test Plan point types)."
+          },
+          "by": {
+            "enum": [
+              "code",
+              "person",
+              "both"
+            ]
+          },
+          "method": {
+            "type": "string",
+            "description": "How to carry it out: a command, a measurement, a procedure."
+          }
+        }
+      }
+    },
+    "quality_method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "The pack's design and review authorities applied."
+    }
+  }
+}

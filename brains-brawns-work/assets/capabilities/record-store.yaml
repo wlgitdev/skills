@@ -1,0 +1,19 @@
+id: record-store
+summary: >-
+  Holds every record about the project (plans, packages, findings, evidence) with its history and
+  state. It holds records about the work, not the work itself: a laid floor or a booked venue
+  can't be stored, but its plan, photos and sign-offs can (ISO 19650 common data environment).
+operations:
+  - {name: put, does: Store a new version of a record with its author and reason}
+  - {name: get, does: Return a record at a given or latest version}
+  - {name: history, does: "List a record's versions, newest first"}
+  - {name: compare, does: Show what changed between two versions}
+  - {name: state, does: "Move a record through work in progress → shared → published → archived"}
+  - {name: approve, does: "Record who approved a state change, and when"}
+quality: [integrity, traceability]
+conformance:
+  - {id: RS1, operation: put, given: A record stored twice with different content, expect: "history lists both, with author, reason and time"}
+  - {id: RS2, operation: get, given: A version from history, expect: Exactly the content stored at that version}
+  - {id: RS3, operation: state, given: A record moved to published with no approval, expect: Refused}
+  - {id: RS4, operation: state, given: A work-in-progress record, expect: Not visible as published to anyone relying on it}
+  - {id: RS5, operation: put, given: A put interrupted midway, expect: No partial version is visible}

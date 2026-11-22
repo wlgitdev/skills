@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brains-brawns-work/assets/contracts/profile.schema.json",
+  "title": "Profile",
+  "description": "One pack product type's lifecycle rows. scripts/expand.py turns them into cells (I2). At most 9 learned rows per type (D36 prunes).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "means",
+    "rows"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "means": {
+      "type": "string",
+      "minLength": 1
+    },
+    "not_applicable": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "bring-into-being",
+          "use",
+          "change",
+          "end",
+          "empty",
+          "failed",
+          "denied"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "A generic step this type never has, and why."
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "contains": {
+        "type": "object",
+        "required": [
+          "learned"
+        ],
+        "properties": {
+          "learned": {
+            "const": true
+          }
+        }
+      },
+      "minContains": 0,
+      "maxContains": 9,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step",
+          "generic",
+          "applies_when",
+          "provenance",
+          "last_triggered"
+        ],
+        "properties": {
+          "step": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "generic": {
+            "enum": [
+              "bring-into-being",
+              "use",
+              "change",
+              "end",
+              "empty",
+              "failed",
+              "denied"
+            ]
+          },
+          "applies_when": {
+            "oneOf": [
+              {
+                "const": "always"
+              },
+              {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                }
+              }
+            ],
+            "description": "always, or project-profile facts that must all equal these values."
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "last_triggered": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "learned": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

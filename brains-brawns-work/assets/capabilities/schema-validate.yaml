@@ -1,0 +1,9 @@
+id: schema-validate
+summary: Checks an artefact against a contract in assets/contracts, and fails closed.
+operations:
+  - {name: validate, does: "Return pass, or every rule broken with where"}
+quality: [correctness]
+conformance:
+  - {id: SV1, operation: validate, given: "Each contract's valid sample", expect: Pass}
+  - {id: SV2, operation: validate, given: A sample missing one required field, expect: "Fail, naming the field"}
+  - {id: SV3, operation: validate, given: "A file that isn't valid YAML or JSON", expect: "Fail, never pass"}

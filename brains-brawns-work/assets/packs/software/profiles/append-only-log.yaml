@@ -1,0 +1,12 @@
+type: append-only-log
+means: Entries that are only ever added, such as an audit trail or a run history
+not_applicable:
+  change: "Entries are never changed; a correction is a new entry"
+rows:
+  - {step: append, generic: bring-into-being, applies_when: always, provenance: core lifecycle, last_triggered: null}
+  - {step: list, generic: use, applies_when: always, provenance: software pack 0.1.0, last_triggered: null}
+  - {step: view, generic: use, applies_when: always, provenance: software pack 0.1.0, last_triggered: null}
+  - {step: retention-expiry, generic: end, applies_when: {has_retention: true}, provenance: core lifecycle, last_triggered: null}
+  - {step: empty-state, generic: empty, applies_when: always, provenance: software pack 0.1.0, last_triggered: null}
+  - {step: error-state, generic: failed, applies_when: always, provenance: software pack 0.1.0, last_triggered: null}
+  - {step: permission-state, generic: denied, applies_when: always, provenance: software pack 0.1.0, last_triggered: null}

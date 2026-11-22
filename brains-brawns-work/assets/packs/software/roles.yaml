@@ -1,0 +1,23 @@
+# Role aliases and domain skill codes for the software pack (SFIA 9).
+# Levels here are SFIA levels; each role's core bar is in EQF levels, and
+# EQF n ≈ SFIA n-1. Check codes against the current SFIA release before
+# relying on them (sfia-online.org).
+framework: SFIA 9
+roles:
+  sponsor:            {skills: []}
+  process-owner:      {skills: [{code: QUMG, name: Quality management, level: 6}]}
+  business-analyst:   {skills: [{code: REQM, name: Requirements definition and management, level: 4}]}
+  project-manager:    {skills: [{code: PRMG, name: Project management, level: 5}]}
+  solution-architect: {alias: Software Architect, skills: [{code: ARCH, name: Solution architecture, level: 5}]}
+  qa-reviewer:        {skills: [{code: TEST, name: Functional testing, level: 5}, {code: QUAS, name: Quality assurance, level: 5}]}
+  acceptance-tester:  {skills: [{code: TEST, name: Functional testing, level: 3}]}
+  platform-engineer:  {skills: [{code: RELM, name: Release and deployment, level: 5}]}
+  work-planner:       {skills: [{code: PROG, name: Programming/software development, level: 3}]}
+  technician:         {alias: Software Developer, skills: [{code: PROG, name: Programming/software development, level: 3}]}
+  # Code-held roles: their bar is their conformance tests, not a skill code.
+  estimator:          {skills: []}
+  qc-inspector:       {skills: []}
+  qc-analyst:         {skills: []}
+  configuration-librarian: {skills: []}
+  scheduler:          {skills: []}
+  pmo-analyst:        {skills: []}

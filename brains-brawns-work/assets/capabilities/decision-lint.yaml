@@ -1,0 +1,10 @@
+id: decision-lint
+summary: Flags words that leave a choice open, so no brawn is asked to decide (I7).
+operations:
+  - {name: lint, does: "Flag open-choice words: or, e.g., consider, TBD, a question mark, etc., such as, maybe, if needed, as appropriate"}
+quality: [precision]
+conformance:
+  - {id: DL1, operation: lint, given: "\"Use red or blue\"", expect: "Flagged at \"or\""}
+  - {id: DL2, operation: lint, given: "\"Consider caching\"", expect: "Flagged at \"Consider\""}
+  - {id: DL3, operation: lint, given: A line inside a quoted literal the package must reproduce, expect: Not flagged}
+  - {id: DL4, operation: lint, given: A package with no open-choice words, expect: Pass}

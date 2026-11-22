@@ -1,0 +1,30 @@
+{
+  "name": "wl-marketplace",
+  "owner": {
+    "name": "wlgitdev"
+  },
+  "metadata": {
+    "description": "Agent Skills for framing problems, planning work and reviewing it.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "design-workflow",
+      "description": "Skills for framing problems, planning work and reviewing it.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./brains-brawns-work",
+        "./code-surgery-consultant",
+        "./debug-expert",
+        "./design-expert",
+        "./design-reviewer",
+        "./guide-phase",
+        "./handover",
+        "./prior-art-sweep",
+        "./spec-architect",
+        "./thermo-nuclear-code-quality-review"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+id: WP-1
+product: P-1
+cells: [P-1/create/web, P-1/list/web, P-1/view/web, P-1/edit/web, P-1/delete-or-archive/web, P-1/empty-state/web, P-1/error-state/web, P-1/permission-state/web]
+intent: A writer can keep, find, change and remove short notes.
+inputs: [plans/S1/P-1.yaml]
+decisions: [Notes are plain text up to 2000 characters]
+done_means:
+  - {id: DM1, text: Every listed cell has a passing end-to-end test, point: hold, by: code}
+out_of_scope: [Topic tags]
+projected_cost: {amount: 120000, unit: tokens}
+needs:
+  - {capability: build, usage: build and run checks per change}
