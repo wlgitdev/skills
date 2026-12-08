@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Agent Skills for framing problems, planning work and reviewing it.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
@@ -14,6 +14,7 @@
       "source": "./",
       "strict": false,
       "skills": [
+        "./autonomous-worker",
         "./brains-brawns-work",
         "./code-surgery-consultant",
         "./debug-expert",

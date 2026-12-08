@@ -1,0 +1,35 @@
+{
+ "spec": "spec.md",
+ "spec_fingerprint": "",
+ "models": {
+  "brain": "",
+  "brawn": ""
+ },
+ "runtime": "",
+ "approved": [],
+ "inspector_may_sign": [],
+ "limits": {
+  "builds_per_design": 3,
+  "redesigns": 1,
+  "brain": 4,
+  "brawn": 3
+ },
+ "used": {
+  "brain": 0,
+  "brawn": 0
+ },
+ "packages": {
+  "P1": {
+   "status": "not-started",
+   "step": "",
+   "note": "",
+   "where": "",
+   "tests": "",
+   "builds": 0,
+   "redesigns": 0,
+   "pending": [],
+   "decided": [],
+   "signed_by": ""
+  }
+ }
+}
