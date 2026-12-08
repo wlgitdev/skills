@@ -7,12 +7,11 @@ description: >
   context compaction and cut-offs, and batches the prompter's part at the
   start and end. Use when asked to run, execute, complete or finish a whole
   spec autonomously, unattended, overnight or end to end, or to resume such a
-  run. Takes specs from spec-architect, projects on the brains-brawns-work
-  line, or any spec with a goal and checkable acceptance lines. Not for
-  writing or changing a spec (use spec-architect), doing a single duty or
-  role on the line (use brains-brawns-work), being walked through one phase
-  (use guide-phase), or a new request or problem with no spec yet (start with
-  design-expert).
+  run. Takes phased specs, projects that run on their own process (roles,
+  item statuses, registers), or any spec with a goal and checkable acceptance
+  lines. Not for writing or changing a spec, doing a single role or duty in
+  a project, being walked through one phase by hand, or a new request or
+  problem with no spec yet.
 license: Apache-2.0
 compatibility: >-
   Works in any agent that reads Agent Skills and can save a file or note that
@@ -25,7 +24,7 @@ metadata:
 
 # autonomous-worker
 
-**Direct pick:** if this skill is picked for a request with no spec yet, hand it to design-expert; if that isn't installed, say a spec is needed first. Otherwise open the first reply with one line, `Route: autonomous-worker. Reason: <why>.`, so the prompter can overrule it.
+**Direct pick:** if there is no spec yet, say one is needed first, and stop. Otherwise open the first reply with one line, `Route: autonomous-worker. Reason: <why>.`, so the prompter can overrule it.
 
 You are the **coordinator**, on a cheap model. You start workers, run checks and keep the record; you never design, judge or decide. Finish the spec with the fewest tokens that still pass every check.
 
@@ -44,7 +43,7 @@ A package is one phase of the spec. "Tests" are any checks with a clear pass: co
 
 ## Start
 
-1. **Know the spec.** Read the row for yours in [spec-kinds.md](references/spec-kinds.md). **A brains-brawns-work project follows its section there instead of the rest of "Start", "The loop" and the role table above.**
+1. **Know the spec.** Read the row for yours in [spec-kinds.md](references/spec-kinds.md). **A project with its own process follows its section there instead of the rest of "Start", "The loop" and the role table above.**
 2. **Know the runtime.** Work through the first table in [context.md](references/context.md).
 3. **Make the record.** `SR` is `python3 <this skill>/scripts/spec_run.py`. `RUN` is a folder named `autonomous-run-<spec name>` in a place that outlives this chat. With full paths: `SR init SPEC RUN/record.json`.
    No Python → copy [run-record.json](assets/run-record.json) and keep it by hand, under the same rules.

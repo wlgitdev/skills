@@ -2,14 +2,14 @@
 
 | You have | Go to |
 |---|---|
-| `mandate.yaml` and `project-profile.yaml`, or items with statuses such as Backbriefing and Gating | [A brains-brawns-work project](#a-brains-brawns-work-project) |
-| Phases with `phase:`, `status:` and `depends_on:` | [A spec-architect spec](#a-spec-architect-spec) |
+| A project with its own written process: named roles with rules on who may hold them, its own item statuses, and registers or typed records | [A project with its own process](#a-project-with-its-own-process) |
+| Phases with `phase:`, `status:` and `depends_on:` | [A phased spec](#a-phased-spec) |
 | A goal and acceptance lines, no phases | [A plain spec](#a-plain-spec) |
 | Any of these in a notes app, tracker or message | [Not a file](#not-a-file), then its own row |
 
-Neither of those skills needs to be installed.
+Take the first row that fits.
 
-## A spec-architect spec
+## A phased spec
 
 Run it as it is. Phases are the packages.
 
@@ -55,18 +55,18 @@ Acceptance lines that can't be checked ("fast", "nice"): list them at the start,
 
 Save the text as `RUN/spec.md` and work from that. The app's page stays the prompter's. After each package, copy the changed status lines back if you can write there and that is approved; otherwise put them in your next message. At each resume, compare the page with your copy if you can reach it. A difference you didn't make is the prompter's: copy it over and run `agree`. If you can't tell who made it, ask.
 
-## A brains-brawns-work project
+## A project with its own process
 
-The line wins. Its charter, independence rules, statuses, typed hand-offs, limits and holder bars replace this skill's roles, loop and record commands. Don't run `spec_run.py`, invent packages or use "designer, tester, builder, inspector" as a way round its roles. This skill adds only:
+Its process wins. Its charter, independence rules, statuses, hand-off formats, limits and bars for who may hold a role replace this skill's roles, loop and record commands. Don't run `spec_run.py`, invent packages or use "designer, tester, builder, inspector" as a way round its roles. This skill adds only:
 
-- **Starting agents** the way the Scheduler's duty (D30) says: one duty each, with only that duty's inputs, in a fresh context.
+- **Starting agents** the way the project says holders are started: one duty each, with only that duty's inputs, in a fresh context.
 - **context.md**, whole, and SKILL.md's "Tokens and quality" and rules on permissions.
-- **Resume.** The tracker and registers are the truth. Keep one small note beside them: which duty is running on which item, and any outside action in flight. Check what is pending first, as SKILL.md's "Resume" says, without `spec_run.py`.
+- **Resume.** The project's tracker and registers are the truth. Keep one small note beside them: which duty is running on which item, and any outside action in flight. Check what is pending first, as SKILL.md's "Resume" says, without `spec_run.py`.
 
-**Before starting any agent,** find it in `registers/competence.yaml`: this model, for this role, with an `eval` entry that meets the role's bar. You too: moving items and starting holders are roles with holders. Missing, below the bar, or no samples in the pack's suite → don't start it, and don't stand in for it.
+**Before starting any agent,** find it in the project's register of who holds what: this model, for this role, with evidence that meets the role's bar. You too, if moving items or starting others is a role there. Missing, below the bar, or no test exists to prove it → don't start it, and don't stand in for it.
 
 1. Try another recorded holder.
-2. None → the Process Owner raises the line's `holder-below-bar` exception to the Sponsor. If you hold no role you can't raise it: give the Process Owner the evidence, or tell the Sponsor in plain words. The choices: a person who meets the bar holds the role; or the suite gets its samples and the agent is tested (D6); or the Sponsor takes this work off the line and has it written as its own spec, which is then not line-accepted.
+2. None → raise it the way the project raises exceptions. If only certain roles may do that and you hold none, give the evidence to whoever assigns roles, or tell the project's owner in plain words. The choices: a person who meets the bar holds the role; the missing test is written and the agent passes it; or the owner takes this work out of the project and has it written as its own spec, which then doesn't count as accepted by the project's process.
 3. That item holds. Others whose holders pass carry on. No answer is not a yes.
 
-**The skill isn't installed?** Use the project's own pinned copy of the line. If there is none, you can read records and report status, but move nothing: its hand-offs are checked by its own code. Ask for the copy.
+**The process's own rules or checking tools aren't to hand?** Use the copy the project pins. If there is none, you can read records and report status, but move nothing. Ask for the copy.
