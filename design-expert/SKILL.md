@@ -16,7 +16,7 @@ compatibility: >-
   Reads sensibly when some of the skills it hands over to are not installed.
 metadata:
   author: wlgitdev
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Design Expert
@@ -26,10 +26,10 @@ Run on any reported problem, bug, idea or goal that names no skill. If the user 
 
 - **Route line.** Whenever you pick or hand over to a skill, write one line first, `Route: <skill>. Reason: <why>.`, so the user can overrule it. Follow their choice without arguing.
 - **Direct specialists.** If the report clearly belongs to one installed specialist skill (for example one for a particular server or product), route straight there with the route line and do not frame it. A specialist wins only when the fit is clear. If no such specialist is installed, say `Route: design-expert. Reason: no specialist installed, carry on in design-expert.` and frame it here.
-- **Size question.** If size will be unclear and no spec exists yet, ask one question up front ("Can one person finish this within 2 days?"). If a spec already exists, ask the user to approve changing it, then ask the size question after framing. Never guess silently.
+- **Sizing.** Never ask the user to size the work unaided. Estimate it yourself: a recommended route (light or fine-grained), a rough time range, and the one-line reason, then let the user confirm or correct it. If no spec exists and the estimate would be a guess, do not ask the user either: say so and hand over to spec-architect, whose spec states the size and passes the work on if it turns out bigger. If a spec already exists, ask the user to approve changing it before framing. Never guess silently: always show the estimate and its reason.
 - **Speed-run.** If the problem and constraints are already clear, say in one line that Discover is skipped and why, then go straight to Define and run the prior-art step with the prior-art-sweep skill.
 - **Unclear failure.** If the report is a failure whose cause or behaviour is unclear, call the debug-expert skill to define the problem (testable causes), then continue at Define.
-- **Hand over after Define.** Once the problem is defined and prior art checked, size it and hand over with the route line:
+- **Hand over after Define.** Once the problem is defined and prior art checked, give the size estimate (see Sizing) and hand over with the route line:
   - light (one person with AI guidance, within about 2 days): spec-architect;
   - fine-grained (many parts, days or weeks, a tracker or several actors): brains-brawns-work.
   Develop and Deliver below still apply when the user wants to keep designing here.
