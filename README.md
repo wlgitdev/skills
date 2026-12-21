@@ -33,6 +33,10 @@ Then it hands the work over:
 | Light work (one person and AI, about 2 days) | `spec-architect` |
 | Fine-grained work (many parts, days or weeks) | `brains-brawns-work` |
 
+The prompter is never asked to size work unaided. `design-expert` gives its own estimate and reason;
+when there is no spec to estimate from, `spec-architect` states the size in the spec
+and recommends `brains-brawns-work` if it comes out bigger.
+
 Once a spec is agreed, `autonomous-worker` can run all of it with agents,
 and `guide-phase` can walk the prompter through one phase by hand.
 On a `brains-brawns-work` project that skill's rules win;

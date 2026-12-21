@@ -19,7 +19,7 @@ compatibility: >-
   (mmdc), and is skipped without it.
 metadata:
   author: wlgitdev
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # spec-architect
@@ -63,7 +63,8 @@ The spec is a living document, not a one-off answer. The reader pastes it into t
    - A zoom diagram per acceptance criterion that crosses lanes, starting and ending with the reader.
 6. **Add a handoff to every phase** (Situation, Background, Assessment, Recommendation).
 7. **Software (mandatory):** run the reachability check before fixing the phase order.
-8. **Run the final checks**, then issue.
+8. **State the size.** Under Plan at a glance, one line: the total as a time range for one person with AI guidance, and what the estimate assumes. Never leave sizing to the reader. If the total is over about 2 days, or needs several actors or a tracker, recommend brains-brawns-work with a route line and let the user choose.
+9. **Run the final checks**, then issue.
 
 ## Non-negotiables
 
@@ -80,6 +81,7 @@ Run `python scripts/check_spec.py spec.md` (or `uv run scripts/check_spec.py spe
 
 - Folding every heading leaves: properties, title, Plan at a glance, MVP, Refinement, Parked, Reachability check. Each phase heading shows band and priority.
 - No MVP phase depends on a Refinement phase.
+- Plan at a glance has a filled-in `Size:` line.
 - `depends_on` and `unblocks` mirror each other, and the phase map draws exactly those arrows.
 - The last MVP phase's proof is an end-to-end run.
 - Every Refinement phase names what it `thickens` and ends its proof with the regression line.

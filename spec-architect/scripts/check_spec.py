@@ -50,6 +50,9 @@ def main(path):
     positions = [next((i for i, h in enumerate(h2) if h.startswith(w)), -1) for w in want]
     check("all H2 sections present", all(p >= 0 for p in positions), str(h2))
     check("H2 sections in required order", positions == sorted(positions) and -1 not in positions)
+    glance = re.search(r"^## Plan at a glance\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    size_line = re.search(r"^Size: (?!<)\S.*$", glance.group(1), re.M) if glance else None
+    check("Plan at a glance states the size", bool(size_line))
 
     # Phase headings and their bodies
     heads = list(re.finditer(r"^### (P\d+) · (MVP|Refinement) · (Must|Should|Could) · (.+)$", text, re.M))

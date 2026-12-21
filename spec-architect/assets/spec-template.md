@@ -8,6 +8,8 @@ accountable: <one person who signs off every proof>
 
 ## Plan at a glance
 
+Size: <time range for one person with AI guidance>, assuming <what the estimate rests on>.
+
 ```mermaid
 flowchart TD
   subgraph MVP["MVP: walking skeleton"]
