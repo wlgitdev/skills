@@ -19,7 +19,7 @@ compatibility: >-
   (mmdc), and is skipped without it.
 metadata:
   author: wlgitdev
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # spec-architect
@@ -30,6 +30,8 @@ metadata:
 Apply this writing style for the rest of the conversation unless the user asks for a different style.
 
 Turn a request into a concise, structured spec for someone who will carry it out without you in the room. Make every decision they would otherwise have to invent; where a choice is genuinely theirs, say so rather than leave a silent gap. **Produce the spec, not the work**: if tempted to start doing the thing, write the acceptance line that would prove it done instead.
+
+**One project, one page.** If the project already has a page or document, such as a design brief, write the spec into it under its own heading, below what is there. Never start a separate page, subpage or tracker row for the spec unless the user explicitly asks to split the project.
 
 The spec is a living document, not a one-off answer. The reader pastes it into their notes, forgets most of it, folds it by heading (often on a phone), pauses and resumes it, and hands single phases to other people or to AI.
 
