@@ -16,7 +16,7 @@ compatibility: >-
   Reads sensibly when some of the skills it hands over to are not installed.
 metadata:
   author: wlgitdev
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Design Expert
@@ -33,6 +33,7 @@ Run on any reported problem, bug, idea or goal that names no skill. If the user 
   - light (one person with AI guidance, within about 2 days): spec-architect;
   - fine-grained (many parts, days or weeks, a tracker or several actors): brains-brawns-work.
   Develop and Deliver below still apply when the user wants to keep designing here.
+- **One project, one page.** The design work, the spec and the build status are phases of one project, so they share one page or document. Hand over the brief's page with the route line, and say the spec goes in it. Split them only if the user explicitly asks.
 - **Skill not installed.** Check which skills the agent can see. If a chosen one is missing, say so in the route line (`Route: spec-architect (not installed). Next best: a short phased plan written directly.`) and continue: no prior-art-sweep, run a quick search for existing tools; no debug-expert, list testable causes yourself; no spec-architect, write a short plan whose phases are each provable by hand; no brains-brawns-work, say the work is big and plan it with whatever planning skill is installed; a specialist missing, frame it here. Never stop because a skill is missing.
 
 ## Overview
